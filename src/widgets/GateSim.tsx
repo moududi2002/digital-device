@@ -1,61 +1,62 @@
 import { useState } from 'react'
-import { combinations, gate, type Bit, type Op } from '../lib/logic'
+import { combinations, gate, gateN, type Bit, type Op } from '../lib/logic'
 import { useT, type Tx } from '../lib/i18n'
 import { Eq } from '../components/Fmt'
 import { GateShape, Lamp, Toggle, Wire, useClock } from './parts'
 
-export const EQ: Record<Op, string> = { AND: 'Y = A.B', OR: 'Y = A+B', NOT: "Y = A'", NAND: "Y = (A.B)'", NOR: "Y = (A+B)'", XOR: 'Y = A⊕B', XNOR: "Y = (A⊕B)'" }
-const WITH = (op: Op, a: Bit, b: Bit) => EQ[op].replace('A', String(a)).replace('B', String(b)) + ' = ' + gate(op, a, b)
-
-function why(op: Op, a: Bit, b: Bit): Tx {
-  if (op === 'NOT') return a ? ['ইনপুট 1, NOT গেট মানটি উল্টে দেয়, তাই আউটপুট 0।', 'The input is 1. A NOT gate flips it, so the output is 0.'] : ['ইনপুট 0, NOT গেট মানটি উল্টে দেয়, তাই আউটপুট 1।', 'The input is 0. A NOT gate flips it, so the output is 1.']
-  const zero = a === 0 && b === 0, all = a === 1 && b === 1
-  const only: [string, string] = a ? ['B', 'A'] : ['A', 'B'] // [শূন্যটি, একটি]
-  if (op === 'AND') return all ? ['সব ইনপুট 1, তাই AND গেটের আউটপুট 1।', 'Every input is 1, so the AND gate gives 1.']
-    : zero ? ['দুটি ইনপুটই 0। AND গেটে সব ইনপুট 1 না হলে আউটপুট 0।', 'Both inputs are 0. An AND gate gives 0 unless every input is 1.']
-      : [`${only[0]} এর মান 0। একটি ইনপুট 0 হলেই AND গেটের আউটপুট 0।`, `${only[0]} is 0. A single 0 is enough to make an AND gate give 0.`]
-  if (op === 'OR') return zero ? ['কোনো ইনপুটই 1 নয়, তাই OR গেটের আউটপুট 0।', 'No input is 1, so the OR gate gives 0.']
-    : all ? ['দুটি ইনপুটই 1। OR গেটে অন্তত একটি 1 থাকলেই আউটপুট 1।', 'Both inputs are 1. An OR gate gives 1 when at least one input is 1.']
-      : [`${only[1]} এর মান 1। একটি ইনপুট 1 হলেই OR গেটের আউটপুট 1।`, `${only[1]} is 1. A single 1 is enough to make an OR gate give 1.`]
-  const y = gate(op, a, b)
-  return [`এই ইনপুটে ${op} গেটের আউটপুট ${y}।`, `For these inputs the ${op} gate gives ${y}.`]
+const SIGN: Record<Op, string> = { AND: '.', NAND: '.', OR: '+', NOR: '+', XOR: '⊕', XNOR: '⊕', NOT: '' }
+/** গেটের সমীকরণ; xs হলো ইনপুটের নাম বা মান */
+export function eqOf(op: Op, xs: (string | Bit)[]) {
+  if (op === 'NOT') return `${xs[0]}'`
+  const e = xs.join(SIGN[op])
+  return op === 'NAND' || op === 'NOR' || op === 'XNOR' ? `(${e})'` : e
 }
 
-export function GateSim({ op }: { op: Op }) {
+function why(op: Op, xs: Bit[]): Tx {
+  const y = gateN(op, xs), ones = xs.filter(Boolean).length, zeros = xs.length - ones
+  if (op === 'NOT') return [`ইনপুট ${xs[0]}, NOT গেট মানটি উল্টে দেয়, তাই আউটপুট ${y}।`, `The input is ${xs[0]}. A NOT gate flips it, so the output is ${y}.`]
+  if (op === 'XOR' || op === 'XNOR') {
+    if (xs.length === 2) {
+      const same = xs[0] === xs[1]
+      return op === 'XOR' ? (same ? ['দুই ইনপুট সমান, তাই XOR গেটের আউটপুট 0।', 'The inputs are equal, so the XOR gate gives 0.'] : ['দুই ইনপুট আলাদা, তাই XOR গেটের আউটপুট 1।', 'The inputs differ, so the XOR gate gives 1.'])
+        : (same ? ['দুই ইনপুট সমান, তাই XNOR গেটের আউটপুট 1।', 'The inputs are equal, so the XNOR gate gives 1.'] : ['দুই ইনপুট আলাদা, তাই XNOR গেটের আউটপুট 0।', 'The inputs differ, so the XNOR gate gives 0.'])
+    }
+    const odd = ones % 2 === 1
+    return [`1 আছে ${ones}টি, সংখ্যাটি ${odd ? 'বিজোড়' : 'জোড়'}। তাই ${op} এর আউটপুট ${y}।`, `There ${ones === 1 ? 'is' : 'are'} ${ones} input${ones === 1 ? '' : 's'} at 1, an ${odd ? 'odd' : 'even'} number, so ${op} gives ${y}.`]
+  }
+  const and = op === 'AND' || op === 'NAND', inv = op === 'NAND' || op === 'NOR', base = and ? 'AND' : 'OR', b = inv ? 1 - y : y
+  const head: Tx = and ? (zeros ? ['অন্তত একটি ইনপুট 0', 'At least one input is 0'] : ['সব ইনপুট 1', 'Every input is 1']) : ones ? ['অন্তত একটি ইনপুট 1', 'At least one input is 1'] : ['সব ইনপুট 0', 'Every input is 0']
+  return inv ? [`${head[0]}, তাই ${base} এর ফল ${b}। শেষে উল্টে গিয়ে ${op} এর আউটপুট ${y}।`, `${head[1]}, so the ${base} part is ${b}. It is then inverted, and ${op} gives ${y}.`]
+    : [`${head[0]}, তাই ${op} গেটের আউটপুট ${y}।`, `${head[1]}, so the ${op} gate gives ${y}.`]
+}
+
+export function GateSim({ op, three = false }: { op: Op; /** ২ ও ৩ ইনপুটের মধ্যে বেছে নেওয়া যাবে */ three?: boolean }) {
   const t = useT()
-  const one = op === 'NOT'
-  const [[a, b], set] = useState<[Bit, Bit]>([1, 0])
+  const [xs, set] = useState<Bit[]>(op === 'NOT' ? [1] : [1, 0])
   const [run, setRun] = useState(0)
   const c = useClock(run, 1500)
-  const y = gate(op, a, b)
-  const change = (n: [Bit, Bit]) => { set(n); setRun((r) => r + 1) }
+  const n = xs.length, names = ['A', 'B', 'C'].slice(0, n), y = gateN(op, xs)
+  const change = (v: Bit[]) => { set(v); setRun((r) => r + 1) }
   const inP = Math.min(1, c / 0.45), outP = c >= 1 ? 1 : c <= 0.55 ? 0 : (c - 0.55) / 0.45
-  const rows = combinations(one ? 1 : 2)
+  const from = n === 1 ? [62] : n === 2 ? [40, 84] : [30, 62, 94], pin = n === 1 ? [62] : n === 2 ? [46, 78] : [42, 62, 82]
   return (
     <div className="gatesim">
+      {three && <div className="g-in"><Tabs items={[['2', t('২ ইনপুট', '2 inputs')], ['3', t('৩ ইনপুট', '3 inputs')]]} value={String(n)} onChange={(v) => { set(v === '2' ? xs.slice(0, 2) : [...xs, 0].slice(0, 3) as Bit[]); setRun(0) }} /></div>}
       <div className="gatesim-c">
-        <div className="toggles">
-          <Toggle label="A" value={a} onChange={(v) => change([v, b])} />
-          {!one && <Toggle label="B" value={b} onChange={(v) => change([a, v])} />}
-        </div>
-        <svg viewBox="0 6 300 122" role="img" aria-label={`${op}: ${WITH(op, a, b)}`}>
-          <Wire d={one ? 'M20 62H92' : 'M20 40H50V46H94'} v={a} p={inP} />
-          {!one && <Wire d="M20 84H50V78H94" v={b} p={inP} />}
+        <div className="toggles">{names.map((l, i) => <Toggle key={l} label={l} value={xs[i]} onChange={(v) => change(xs.map((x, k) => (k === i ? v : x)))} />)}</div>
+        <svg viewBox="0 6 300 122" role="img" aria-label={`${op}: ${eqOf(op, xs)} = ${y}`}>
+          {names.map((l, i) => <g key={l}><Wire d={`M20 ${from[i]}H50V${pin[i]}H${n === 1 ? 92 : 97}`} v={xs[i]} p={inP} /><text x="3" y={from[i] + 6} className="lab">{l}</text></g>)}
           <Wire d="M176 62H240" v={y} p={outP} />
           <g transform="translate(90 30)" className={c > 0.4 && c < 0.62 ? 'busy' : ''}><GateShape op={op} /></g>
-          <text x="3" y={one ? 68 : 46} className="lab">A</text>{!one && <text x="3" y="90" className="lab">B</text>}
           <text x="104" y="122" className="lab">{op}</text>
           <Lamp x={262} y={62} on={y === 1 && outP === 1} label={outP === 1 ? `Y = ${y}` : 'Y'} />
         </svg>
       </div>
-      <table className="tt">
-        <thead><tr><th>A</th>{!one && <th>B</th>}<th className="o"><Eq src={EQ[op]} /></th></tr></thead>
-        <tbody>{rows.map((r) => {
-          const now = r[0] === a && (one || r[1] === b)
-          return <tr key={r.join('')} className={now ? 'now' : ''} onClick={() => change([r[0], one ? b : r[1]])}>{r.map((x, i) => <td key={i}>{x}</td>)}<td className="o">{gate(op, r[0], r[1])}</td></tr>
-        })}</tbody>
+      <table className={n === 3 ? 'tt tight' : 'tt'}>
+        <thead><tr>{names.map((l) => <th key={l}>{l}</th>)}<th className="o"><Eq src={'Y = ' + eqOf(op, names)} /></th></tr></thead>
+        <tbody>{combinations(n).map((r) => <tr key={r.join('')} className={r.join() === xs.join() ? 'now' : ''} onClick={() => change(r)}>{r.map((x, i) => <td key={i}>{x}</td>)}<td className="o">{gateN(op, r)}</td></tr>)}</tbody>
       </table>
-      <p className="why" aria-live="polite"><Eq src={WITH(op, a, b)} /> {t(why(op, a, b))}</p>
+      <p className="why" aria-live="polite"><Eq src={`Y = ${eqOf(op, xs)} = ${y}`} /> {t(why(op, xs))}</p>
     </div>
   )
 }
@@ -109,7 +110,7 @@ export function SwitchLamp({ op }: { op: 'AND' | 'OR' | 'NOT' }) {
 /** পরীক্ষাগারে তিনটি গেট একসঙ্গে দেখার জন্য */
 export function GatePicker({ ops }: { ops: Op[] }) {
   const [op, setOp] = useState(ops[0])
-  return <><Tabs items={ops.map((o) => [o, o])} value={op} onChange={setOp} /><GateSim key={op} op={op} /></>
+  return <><Tabs items={ops.map((o) => [o, o])} value={op} onChange={setOp} /><GateSim key={op} op={op} three={op !== 'NOT'} /></>
 }
 export function SwitchPicker() {
   const t = useT()

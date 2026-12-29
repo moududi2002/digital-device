@@ -4,6 +4,7 @@ import { PAGES } from './book'
 import { TOPICS } from './toc'
 import { LAWS } from './laws'
 import { PROOFS } from './proofs'
+import { LAWTABLE } from './lawtable'
 import { BREAKS } from '../widgets/Laws'
 
 // ইঞ্জিন থেকে স্বাধীনভাবে হাতে লেখা সত্যক সারণি: ইনপুট ক্রম 00, 01, 10, 11
@@ -55,6 +56,7 @@ describe('বইয়ের বিষয়বস্তু', () => {
     const chain = (xs: string[], id: string) => xs.slice(1).forEach((x, i) => expect(equivalent(parse(xs[i]), parse(x)), `${id}: ${xs[i]} → ${x}`).toBe(true))
     for (const p of PAGES) for (const b of p.blocks ?? []) if (b.t === 'prf') chain(b.x.map(([e]) => e), p.id)
     for (const [id, l] of Object.entries(LAWS)) l.form.forEach((f) => chain(f.split('='), id))
+    for (const [id, g] of Object.entries(LAWTABLE)) for (const r of g.rows) r.f.flat().forEach((f) => chain(f.split('='), id))
     for (const x of Object.values(PROOFS).flat()) chain([x.l, x.r], 'proof')
     for (const b of BREAKS.flat()) chain([b.from, b.to], 'bar')
   })
@@ -69,6 +71,13 @@ describe('বইয়ের বিষয়বস্তু', () => {
       n++
     }
     expect(n).toBeGreaterThan(9)
+  })
+  it('printed truth tables match the engine', () => {
+    const cells = (id: string) => PAGES.find((p) => p.id === id)!.blocks!.flatMap((b) => (b.t === 'tbl' && b.mono ? [b] : []))[0]
+    const g = cells('rev-3')
+    for (const r of g.rows) g.head.slice(2).forEach((h, i) => expect(+r[i + 2][0], h[0]).toBe(gate(h[0] as Op, +r[0][0] as Bit, +r[1][0] as Bit)))
+    const e = cells('12-2')
+    for (const r of e.rows) { const env = toEnv(['A', 'B', 'C'], r.slice(0, 3).map((x) => +x[0] as Bit)); ["C'", 'A.B', "A.B+C'"].forEach((x, i) => expect(+r[i + 3][0]).toBe(evaluate(parse(x), env))) }
   })
   it('markers are balanced', () => { for (const [id, x] of strings) for (const c of ['$', '§']) expect(x.split(c).length % 2, `${id}: ${x}`).toBe(1) })
   it('quizzes have four options and a valid answer; ids are unique; page count is even', () => {

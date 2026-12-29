@@ -1,18 +1,25 @@
 import { useState } from 'react'
 import type { Block, Mcq, Widget } from '../content/types'
-import { num, useLang, useT } from '../lib/i18n'
+import { num, useLang, useT, type Tx } from '../lib/i18n'
+import type { Op } from '../lib/logic'
 import { Eq, Fmt } from './Fmt'
-import { Figure } from '../widgets/parts'
-import { GateSim, SwitchLamp } from '../widgets/GateSim'
+import { Figure, GateShape } from '../widgets/parts'
+import { GateSim, SwitchLamp, eqOf } from '../widgets/GateSim'
 import { Combos, Compare, ConstVar, Evaluator, TrueFalse, VoltageMeter } from '../widgets/Basics'
 import { BarBreaker, DeMorgan, DualMaker, Proof, Simplifier, TheoremTry } from '../widgets/Laws'
+import { EqToTable, Equiv, FillTable, GateWall, Mystery, Pattern, TableToEq } from '../widgets/Truth'
 import { PROOFS } from '../content/proofs'
+import { LAWTABLE, type LawGroup } from '../content/lawtable'
 
 const WIDGETS: Record<Widget, () => React.JSX.Element> = {
   volt: () => <VoltageMeter />, tf: () => <TrueFalse />, cmp: () => <Compare />, cv: () => <ConstVar />, combos: () => <Combos />,
   eval: () => <Evaluator />, puzzle: () => <Evaluator start="A.B + B.C + A.C" samples={[]} hint={false} />,
   th: () => <TheoremTry />, dual: () => <DualMaker />, dm: () => <DeMorgan />, bar: () => <BarBreaker />,
-  'pf-a': () => <Proof items={PROOFS.a} />, 'pf-d2': () => <Proof items={PROOFS.d2} />, 'pf-d3': () => <Proof items={PROOFS.d3} />,
+  nandp: () => <EqToTable start="((A.A)'.(B.B)')'" samples={[]} />,
+  e2t: () => <EqToTable />, t2e: () => <TableToEq />, pattern: () => <Pattern />, fill: () => <FillTable />, wall: () => <GateWall />, mystery: () => <Mystery />,
+  'g3-AND': () => <GateSim op="AND" three />, 'g3-OR': () => <GateSim op="OR" three />, 'g3-NOT': () => <GateSim op="NOT" />, 'g3-NAND': () => <GateSim op="NAND" three />, 'g3-NOR': () => <GateSim op="NOR" three />, 'g3-XOR': () => <GateSim op="XOR" three />, 'g3-XNOR': () => <GateSim op="XNOR" three />,
+  'eq-NAND': () => <Equiv op="NAND" />, 'eq-NOR': () => <Equiv op="NOR" />, 'eq-XOR': () => <Equiv op="XOR" />, 'eq-XNOR': () => <Equiv op="XNOR" />,
+  'pf-a3': () => <Proof items={PROOFS.a3} />, 'pf-a': () => <Proof items={PROOFS.a} />, 'pf-d2': () => <Proof items={PROOFS.d2} />, 'pf-d3': () => <Proof items={PROOFS.d3} />,
   simp: () => <Simplifier />, simp2: () => <Simplifier samples={["(A+B+C')'.B'.C", "A.B.C' + A.B'.C' + A.B", "A.B + A'.C + B.C"]} />,
   'sw-AND': () => <SwitchLamp op="AND" />, 'sw-OR': () => <SwitchLamp op="OR" />, 'sw-NOT': () => <SwitchLamp op="NOT" />,
   'gate-AND': () => <GateSim op="AND" />, 'gate-OR': () => <GateSim op="OR" />, 'gate-NOT': () => <GateSim op="NOT" />,
@@ -43,6 +50,29 @@ function Quiz({ items, from = 1 }: { items: Mcq[]; from?: number }) {
   )
 }
 
+const SYM: [Op, Tx, Tx][] = [
+  ['AND', ['অ্যান্ড', 'অ্যান্ড'], ['সব ইনপুট 1', 'every input is 1']], ['OR', ['অর', 'অর'], ['অন্তত একটি ইনপুট 1', 'at least one input is 1']], ['NOT', ['নট', 'নট'], ['ইনপুট 0', 'the input is 0']],
+  ['NAND', ['ন্যান্ড', 'ন্যান্ড'], ['অন্তত একটি ইনপুট 0', 'at least one input is 0']], ['NOR', ['নর', 'নর'], ['সব ইনপুট 0', 'every input is 0']],
+  ['XOR', ['এক্স-অর', 'এক্স-অর'], ['ইনপুট দুটি আলাদা', 'the inputs differ']], ['XNOR', ['এক্স-নর', 'এক্স-নর'], ['ইনপুট দুটি সমান', 'the inputs are equal']],
+]
+function SymbolTable() {
+  const t = useT()
+  return <table className="tbl symtab"><thead><tr><th>{t('গেট', 'Gate')}</th><th>{t('প্রতীক', 'Symbol')}</th><th>{t('সমীকরণ', 'Equation')}</th><th>{t('আউটপুট 1 যখন', 'Output is 1 when')}</th></tr></thead>
+    <tbody>{SYM.map(([op, n, w]) => <tr key={op}><td><b>{op}</b> <small>{t(n)}</small></td><td><svg viewBox="-16 -3 112 70" aria-hidden>{op === 'NOT' ? <path d="M-16 32H4" className="wire-v" /> : <path d="M-16 16H8M-16 48H8" className="wire-v" />}<GateShape op={op} /></svg></td><td><Eq src={'Y = ' + eqOf(op, ['A', 'B'])} /></td><td>{t(w)}</td></tr>)}</tbody></table>
+}
+
+/** নাম ও শিরোনাম সব সময় দুই ভাষায়; নির্বাচিত ভাষাটি আগে */
+function LawTable({ g }: { g: LawGroup }) {
+  const lang = useLang(), i = lang === 'bn' ? 0 : 1, T = LAWTABLE[g]
+  const both = (x: readonly [string, string]) => <>{x[i]}<small lang={i ? 'bn' : 'en'}>{x[1 - i]}</small></>
+  return (
+    <div className="lawtable">
+      <h3>{T.title[i]} <small>({T.title[1 - i]})</small></h3>
+      <table className="tbl"><thead><tr>{T.cols.map((c) => <th key={c[1]}>{both(c)}</th>)}</tr></thead>
+        <tbody>{T.rows.map((r, k) => <tr key={k}>{r.name && <td className="nm">{both(r.name)}</td>}{r.f.map((f, m) => <td key={m} colSpan={r.name && r.f.length === 1 ? 2 : 1}>{f.map((e) => <div key={e}><Eq src={e} /></div>)}</td>)}</tr>)}</tbody></table>
+    </div>)
+}
+
 export function BlockView({ b }: { b: Block }) {
   const t = useT()
   switch (b.t) {
@@ -54,6 +84,8 @@ export function BlockView({ b }: { b: Block }) {
     case 'ul': return <ul>{b.x.map((x, i) => <li key={i}><Fmt s={t(x)} /></li>)}</ul>
     case 'ol': return <ol>{b.x.map((x, i) => <li key={i}><Fmt s={t(x)} /></li>)}</ol>
     case 'eq': return <div className="eqs">{b.x.map((x, i) => <div key={i}><Eq src={x} /></div>)}</div>
+    case 'sym': return <SymbolTable />
+    case 'laws': return <>{b.g.map((g) => <LawTable key={g} g={g} />)}</>
     case 'prf': return <div className="prf">{b.x.map(([e, r], i) => <div key={i}><span className="lhs">{i > 0 && '='}</span><Eq src={e} />{r && <em>{<Fmt s={t(r)} />}</em>}</div>)}</div>
     case 'tbl': return (
       <table className={b.mono ? 'tbl mono' : 'tbl'}>

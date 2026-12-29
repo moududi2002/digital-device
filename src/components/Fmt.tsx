@@ -19,7 +19,7 @@ export function Eq({ src }: { src: string }) {
       {src.split('=').map((side, i) => {
         let body: ReactNode = side.trim()
         try { body = expr(parse(side)) } catch { /* সাধারণ বীজগণিতের লেখা যেমন আছে তেমনই থাকে */ }
-        return <Fragment key={i}>{i > 0 && <>{'\u200b'}<i className="op">=</i></>}<span className="side">{body}</span></Fragment>
+        return <Fragment key={i}>{i > 0 && <>{'\u200b'}<i className="op">=</i></>}<span className="es">{body}</span></Fragment>
       })}
     </span>
   )

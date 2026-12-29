@@ -71,6 +71,21 @@ export const A4: Page[] = [
     { t: 'tbl', mono: true, head: [['প্রথম সূত্র', 'First theorem'], ['দ্বিতীয় সূত্র', 'Second theorem']], rows: [[s("$(A_1+A_2+A_3+A_n)' = A_1'.A_2'.A_3'.A_n'$"), s("$(A_1.A_2.A_3.A_n)' = A_1'+A_2'+A_3'+A_n'$")]] },
     { t: 'p', x: ['এখানে মাঝের পদগুলো সংক্ষেপে লেখা হয়েছে। খাতায় $A_3$ এর পরে তিনটি ডট দিয়ে $A_n$ লিখবে।', 'The middle terms are shortened here. On paper, write three dots between $A_3$ and $A_n$.'] },
   ] },
+  { id: '9-3b', topic: 9, blocks: [
+    { t: 'h', x: ['সারণি ছাড়া প্রমাণ', 'A proof without a table'] },
+    { t: 'p', x: ['দুটি রাশি $X$ ও $Z$ একে অপরের পূরক হয়, যদি §X+X\' = 1§ আর §X.X\' = 0§ এর মতো তাদের যোগফল 1 ও গুণফল 0 হয়। প্রথম সূত্রে দেখাতে হবে, $A+B$ আর $A\'.B\'$ পরস্পরের পূরক।', 'Two expressions are complements of each other if, as in §X+X\' = 1§ and §X.X\' = 0§, their sum is 1 and their product is 0. For the first theorem we show that $A+B$ and $A\'.B\'$ are complements.'] },
+    { t: 'p', x: ['**যোগফল 1:**', '**The sum is 1:**'] },
+    { t: 'prf', x: [["(A+B)+A'.B'"], ["(A+B+A').(A+B+B')", ['বিভাজন', 'distributive']], ["((A+A')+B).(A+(B+B'))", ['বিনিময়, অনুষঙ্গ', 'commutative, associative']], ['(1+B).(A+1)', ['পূরক', 'complement']], ['1.1', ['কর্তৃত্ব', 'null']], ['1']] },
+  ] },
+  { id: '9-3c', topic: 9, blocks: [
+    { t: 'p', x: ['**গুণফল 0:**', '**The product is 0:**'] },
+    { t: 'prf', x: [["(A+B).A'.B'"], ["A.A'.B'+B.A'.B'", ['বিভাজন', 'distributive']], ["(A.A').B'+A'.(B.B')", ['বিনিময়, অনুষঙ্গ', 'commutative, associative']], ["0.B'+A'.0", ['পূরক', 'complement']], ['0', ['কর্তৃত্ব', 'null']]] },
+    { t: 'p', x: ["দুই শর্তই মিলল, তাই §(A+B)' = A'.B'§ প্রমাণিত।", "Both conditions hold, so §(A+B)' = A'.B'§ is proved."] },
+    { t: 'h', x: ['প্রথমটি থেকে দ্বিতীয়টি', 'The second theorem from the first'] },
+    { t: 'p', x: ["প্রথম সূত্র জানা থাকলে দ্বিতীয়টি পেতে $A$ ও $B$ এর জায়গায় $A'$ ও $B'$ বসালেই হয়।", "Once the first theorem is known, put $A'$ and $B'$ in place of $A$ and $B$ to get the second."] },
+    { t: 'prf', x: [["A'+B'"], ["((A'+B')')'", ['দ্বৈত পরিপূরক', 'involution']], ["((A')'.(B')')'", ['প্রথম সূত্র', 'first theorem']], ["(A.B)'", ['দ্বৈত পরিপূরক', 'involution']]] },
+    { t: 'exam', x: ['HSC পরীক্ষায় সাধারণত সারণি দিয়ে প্রমাণ চাওয়া হয়। প্রশ্নে নিয়ম বলা না থাকলে সারণিই নিরাপদ।', 'A table is the usual method in HSC answers. If the question does not name a method, a table is the safe choice.'] },
+  ] },
   { id: '9-4', topic: 9, title: ['অনুশীলন', 'Practice'], blocks: [
     { t: 'mcq', x: [
       { q: ['চার চলকের ডি-মরগ্যানের সূত্র প্রমাণে সারণিতে কয়টি সারি লাগবে?', 'How many rows does a table need to prove De Morgan for four variables?'], o: [['৪', '4'], ['৮', '8'], ['১৬', '16'], ['৩২', '32']], a: 2, w: ['2⁴ = 16। প্রতিটি বিন্যাসে মিল দেখাতে হয়, একটিও বাদ দেওয়া যায় না।', '2⁴ = 16. Every combination must be checked; none may be skipped.'] },
@@ -130,21 +145,17 @@ export const A4: Page[] = [
   ] },
 
   // ───── বিষয় ৫–১০ এর পুনরালোচনা
-  { id: 'rev-2', title: ['সূত্রপত্র: বিষয় ৫–১০', 'Formula sheet: topics 5–10'], open: true, blocks: [
-    { t: 'tbl', head: [['সূত্র', 'Law'], ['যোগের রূপ', 'Sum form'], ['গুণের রূপ', 'Product form']], rows: [
-      [['পরিচিতি', 'Identity'], s('§A+0 = A§'), s('§A.1 = A§')], [['কর্তৃত্ব', 'Null'], s('§A+1 = 1§'), s('§A.0 = 0§')],
-      [['অপরিবর্তনীয়', 'Idempotent'], s('§A+A = A§'), s('§A.A = A§')], [['পূরক', 'Complement'], s("§A+A' = 1§"), s("§A.A' = 0§")],
-      [['বিনিময়', 'Commutative'], s('§A+B = B+A§'), s('§A.B = B.A§')], [['অনুষঙ্গ', 'Associative'], s('§A+(B+C) = (A+B)+C§'), s('§A.(B.C) = (A.B).C§')],
-      [['বিভাজন', 'Distributive'], s('§A+B.C = (A+B).(A+C)§'), s('§A.(B+C) = A.B+A.C§')], [['সহায়ক', 'Absorption'], s('§A+A.B = A§'), s('§A.(A+B) = A§')],
-      [['সহায়ক, দ্বিতীয় রূপ', 'Absorption, second form'], s("§A+A'.B = A+B§"), s("§A.(A'+B) = A.B§")], [['ডি-মরগ্যান', 'De Morgan'], s("§(A+B)' = A'.B'§"), s("§(A.B)' = A'+B'§")],
-    ] },
-    { t: 'p', x: ["আর দ্বৈত পরিপূরক (Involution): §(A')' = A§", "And involution: §(A')' = A§"] },
+  { id: 'rev-2', title: ['স্বতঃসিদ্ধ ও উপপাদ্য', 'Postulates and theorems'], open: true, blocks: [
+    { t: 'p', x: ['OR, AND ও NOT এর মূল নিয়মগুলো স্বতঃসিদ্ধ। সব উপপাদ্য এদের উপর দাঁড়িয়ে আছে।', 'The basic rules of OR, AND and NOT are the postulates. All theorems rest on them.'] },
+    { t: 'laws', g: ['post', 'basic'] },
+  ] },
+  { id: 'rev-2b', title: ['স্বতঃসিদ্ধ ও উপপাদ্য', 'Postulates and theorems'], blocks: [
+    { t: 'laws', g: ['alg', 'special'] },
     { t: 'h', x: ['দ্রুত ঝালাই', 'Quick revision'] },
     { t: 'ul', x: [
       ['দ্বৈত রূপ: $+$ ও $.$ বদল, 0 ও 1 বদল, চলক একই।', 'Dual: swap $+$ with $.$ and 0 with 1; variables stay.'],
       ['ডি-মরগ্যান: দাগ ভাঙলে চিহ্ন বদলায়।', 'De Morgan: break the bar, change the sign.'],
       ['প্রমাণের তিন উপায়: মান বসানো, সূত্র, সারণি।', 'Three ways to prove: values, laws, table.'],
-      ['গেট কম মানে খরচ কম।', 'Fewer gates cost less.'],
     ] },
   ] },
   { id: 'test-3', title: ['অনুশীলন পরীক্ষা: ক অংশ', 'Practice test: Part A'], open: true, blocks: [
@@ -163,11 +174,5 @@ export const A4: Page[] = [
       { q: ["$(A.B)'.(A'+B)$ এর সরল রূপ কোনটি?", "What does $(A.B)'.(A'+B)$ simplify to?"], o: [s('$A$'), s("$A'$"), s('$B$'), s("$A'.B'$")], a: 1, w: ["§(A.B)' = A'+B'§। তারপর §(A'+B').(A'+B) = A'+B'.B§, আর §B'.B = 0§। উত্তর $A'$।", "§(A.B)' = A'+B'§. Then §(A'+B').(A'+B) = A'+B'.B§ and §B'.B = 0§. The answer is $A'$."] },
     ] },
     { t: 'p', x: ['দুই পৃষ্ঠায় ৮টির মধ্যে ৬টির কম ঠিক হলে সরলীকরণ ল্যাবে আরও কয়েকটি রাশি করে নাও।', 'If you got fewer than 6 of the 8 right across both pages, work a few more expressions in the simplification lab.'] },
-  ] },
-  { id: 'next', title: ['এরপর', 'What comes next'], open: true, blocks: [
-    { t: 'p', x: ['ক অংশ শেষ। পরের অংশে সত্যক সারণি ও সাতটি লজিক গেট।', 'Part A is complete. Truth tables and logic gates come next.'] },
-    { t: 'h', x: ['তার আগে একটি ধাঁধা', 'A puzzle before then'] },
-    { t: 'p', x: ['তিনজন বিচারকের অন্তত দুজন রাজি হলে প্রতিযোগী পাস করে: $Y = A.B + B.C + A.C$। আটটি বিন্যাসের কয়টিতে সে পাস করবে? উত্তরগুলো সাজিয়ে লিখলেই একটি সত্যক সারণি।', 'A contestant passes if at least two of three judges agree: $Y = A.B + B.C + A.C$. In how many of the eight combinations is that? In order, your answers form a truth table.'] },
-    { t: 'w', w: 'puzzle', cap: ['000 থেকে 111 পর্যন্ত আটটিই দেখো', 'Try all eight, from 000 to 111'] },
   ] },
 ]

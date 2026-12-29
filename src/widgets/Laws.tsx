@@ -8,18 +8,18 @@ import { ERR } from './Basics'
 import { GateShape, Lamp, Toggle, Wire, reduced, useClock } from './parts'
 import { Tabs } from './GateSim'
 
-function useExpr(src: string, limit: number) {
+export function useExpr(src: string, limit: number) {
   const t = useT()
   try {
     const node = parse(src)
     return variables(node).length > limit ? { err: t(`সর্বোচ্চ ${num(limit, 'bn')}টি চলক ব্যবহার করো।`, `Use at most ${limit} variables.`) } : { node }
   } catch (e) { const p = e as ParseError; return { err: t(ERR[p.code]) + (p.code === 'char' ? `: ${p.ch}` : '') } }
 }
-const Field = ({ src, set, lhs = 'Y =' }: { src: string; set: (s: string) => void; lhs?: string }) => {
+export const Field = ({ src, set, lhs = 'Y =' }: { src: string; set: (s: string) => void; lhs?: string }) => {
   const t = useT()
   return <label className="field"><span>{lhs}</span><input value={src} onChange={(e) => set(e.target.value)} maxLength={48} spellCheck={false} autoCapitalize="characters" autoComplete="off" aria-label={t('বুলিয়ান রাশি', 'Boolean expression')} /></label>
 }
-const Samples = ({ list, set }: { list: string[]; set: (s: string) => void }) => <div className="samples">{list.map((s) => <button type="button" key={s} onClick={() => set(s)}><Expr node={parse(s)} /></button>)}</div>
+export const Samples = ({ list, set }: { list: string[]; set: (s: string) => void }) => <div className="samples">{list.map((s) => <button type="button" key={s} onClick={() => set(s)}><Expr node={parse(s)} /></button>)}</div>
 
 /** সরলীকরণ ল্যাব: এক ধাপে একটি সূত্র */
 export function Simplifier({ samples = ['A.A + A.B', '(A+B).(A+C)', "A'.B + A'.B' + A.B", "(A + B'.(C+A'))'"] }: { samples?: string[] }) {

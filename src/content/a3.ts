@@ -3,18 +3,10 @@ import { s, type Page } from './types'
 export const A3: Page[] = [
   // ───── বিষয় ৫
   { id: '5-1', topic: 5, open: true, blocks: [
-    { t: 'p', x: ["$A + A'.B$ আর $A + B$, দেখতে আলাদা, কিন্তু সব মানে সমান। এমন সমতা আগে থেকে জানা থাকলে বড় রাশি ছোট করা সহজ। জানা সেই সমতাগুলোই উপপাদ্য।", "$A + A'.B$ and $A + B$ look different but are equal for every value. Knowing such equalities in advance makes long expressions easy to shorten. These equalities are the theorems."] },
-    { t: 'def', x: ['স্বতঃসিদ্ধ থেকে প্রমাণ করা যে সমীকরণগুলো চলকের সব মানের জন্য সত্য এবং যুক্তি রাশি সরল করতে ব্যবহৃত হয়, সেগুলোকে **বুলিয়ান উপপাদ্য (Boolean Theorems)** বলে।', 'Equations that are proved from the postulates, hold for every value of the variables and are used to simplify expressions are called **Boolean theorems (বুলিয়ান উপপাদ্য)**.'] },
-    { t: 'h', x: ['মৌলিক উপপাদ্য', 'Basic theorems'] },
-    { t: 'tbl', head: [['সূত্র', 'Law'], ['যোগের রূপ', 'Sum form'], ['গুণের রূপ', 'Product form']], rows: [
-      [['পরিচিতি (Identity)', 'Identity'], s('§A+0 = A§'), s('§A.1 = A§')],
-      [['কর্তৃত্ব (Null)', 'Null'], s('§A+1 = 1§'), s('§A.0 = 0§')],
-      [['অপরিবর্তনীয় (Idempotent)', 'Idempotent'], s('§A+A = A§'), s('§A.A = A§')],
-      [['পূরক (Complement)', 'Complement'], s("§A+A' = 1§"), s("§A.A' = 0§")],
-      [['দ্বৈত পরিপূরক (Involution)', 'Involution'], s("§(A')' = A§"), s('')],
-    ] },
-    { t: 'h', x: ['মনে রাখার উপায়', 'How to remember them'] },
-    { t: 'p', x: ['মুখস্থ না করে মান বসাও। $A+1$ এ একটি ইনপুট সব সময় 1, OR এর ফল তাই সব সময় 1। $A.0$ তে একটি ইনপুট সব সময় 0, AND এর ফল তাই সব সময় 0।', 'Do not memorise; put in values. In $A+1$ one input is always 1, so OR always gives 1. In $A.0$ one input is always 0, so AND always gives 0.'] },
+    { t: 'p', x: ["$A + A'.B$ আর $A + B$ দেখতে আলাদা, কিন্তু সব মানে সমান। এমন জানা সমতাই উপপাদ্য, যা দিয়ে বড় রাশি ছোট করা যায়।", "$A + A'.B$ and $A + B$ look different but are always equal. Such known equalities are the theorems, and they shorten long expressions."] },
+    { t: 'def', x: ['স্বতঃসিদ্ধ থেকে প্রমাণ করা যে সমীকরণগুলো চলকের সব মানের জন্য সত্য এবং যুক্তি রাশি সরল করতে ব্যবহৃত হয়, সেগুলোকে **বুলিয়ান উপপাদ্য (Boolean Theorems)** বলে।', '**Boolean theorems (বুলিয়ান উপপাদ্য)** are equations proved from the postulates that hold for every value of the variables and are used to simplify expressions.'] },
+    { t: 'laws', g: ['basic'] },
+    { t: 'p', x: ['মান বসাও। $A+1$ এ একটি ইনপুট সব সময় 1, তাই ফল 1। $A.0$ তে একটি ইনপুট সব সময় 0, তাই ফল 0।', 'Put in values. In $A+1$ one input is always 1, so the result is 1. In $A.0$ one input is always 0, so the result is 0.'] },
   ] },
   { id: '5-2', topic: 5, blocks: [
     { t: 'h', x: ['মান বসিয়ে যাচাই', 'Checking by substitution'] },
@@ -23,19 +15,10 @@ export const A3: Page[] = [
     { t: 'exam', x: ['লেখার সময় দুটি মানই দেখাতে হবে। শুধু $A = 0$ বসিয়ে মিলিয়ে দেখালে প্রমাণ অসম্পূর্ণ থাকে। যেমন $A+A$ ও $A.0$ দুটিই $A = 0$ তে 0, কিন্তু $A = 1$ এ আলাদা।', 'Show both values in your answer. Checking only $A = 0$ is not a proof: $A+A$ and $A.0$ are both 0 when $A = 0$ but differ when $A = 1$.'] },
   ] },
   { id: '5-3', topic: 5, blocks: [
-    { t: 'h', x: ['দুই ও তিন চলকের উপপাদ্য', 'Theorems with two and three variables'] },
-    { t: 'tbl', head: [['সূত্র', 'Law'], ['যোগের রূপ', 'Sum form'], ['গুণের রূপ', 'Product form']], rows: [
-      [['বিনিময় (Commutative)', 'Commutative'], s('§A+B = B+A§'), s('§A.B = B.A§')],
-      [['অনুষঙ্গ (Associative)', 'Associative'], s('§A+(B+C) = (A+B)+C§'), s('§A.(B.C) = (A.B).C§')],
-      [['বিভাজন (Distributive)', 'Distributive'], s('§A+B.C = (A+B).(A+C)§'), s('§A.(B+C) = A.B+A.C§')],
-      [['সহায়ক (Absorption)', 'Absorption'], s('§A+A.B = A§'), s('§A.(A+B) = A§')],
-      [['সহায়ক, দ্বিতীয় রূপ', 'Absorption, second form'], s("§A+A'.B = A+B§"), s("§A.(A'+B) = A.B§")],
-      [['ডি-মরগ্যান (De Morgan)', 'De Morgan'], s("§(A+B)' = A'.B'§"), s("§(A.B)' = A'+B'§")],
-    ] },
+    { t: 'laws', g: ['alg', 'special'] },
     { t: 'p', x: ['সাধারণ বীজগণিতে নেই এমন একটি সূত্র এখানে আছে: §A+B.C = (A+B).(A+C)§। যোগও গুণের উপর বণ্টিত হয়।', 'One of these does not exist in ordinary algebra: §A+B.C = (A+B).(A+C)§. Here addition also distributes over multiplication.'] },
     { t: 'h', x: ['বাস্তবে সহায়ক সূত্র', 'Absorption in daily life'] },
     { t: 'p', x: ['"আমি যাব যদি রিনা যায়, অথবা যদি রিনা ও মিনা দুজনই যায়।" মিনার কথা এখানে বাড়তি, কারণ রিনা গেলেই আমি যাচ্ছি। রিনা $A$, মিনা $B$ হলে এটাই §A+A.B = A§।', '"I will go if Rina goes, or if Rina and Mina both go." Mina does not matter, because Rina alone decides it. With Rina as $A$ and Mina as $B$ this is §A+A.B = A§.'] },
-    { t: 'exam', x: ['কোনো কোনো বইয়ে সহায়ক সূত্রকে শোষণ সূত্রও বলা হয়। ইংরেজি নাম Absorption Law।', 'Bangla books call absorption সহায়ক সূত্র or শোষণ সূত্র.'] },
   ] },
   { id: '5-4', topic: 5, blocks: [
     { t: 'h', x: ['সূত্র দিয়ে প্রমাণ', 'Proof using laws'] },
@@ -46,10 +29,42 @@ export const A3: Page[] = [
     { t: 'p', x: ['**৩.** §(A+B).(A+C) = A+B.C§', '**3.** §(A+B).(A+C) = A+B.C§'] },
     { t: 'prf', x: [['(A+B).(A+C)', ['বাম পক্ষ', 'left side']], ['A.A+A.C+A.B+B.C', ['বন্ধনী খুলে', 'multiply out']], ['A+A.C+A.B+B.C', s('§A.A = A§')], ['A.(1+C+B)+B.C', ['A সাধারণ', 'A is common']], ['A.1+B.C', s('§1+C+B = 1§')], ['A+B.C', ['পরিচিতি', 'identity']]] },
   ] },
+  { id: '5-4b', topic: 5, blocks: [
+    { t: 'h', x: ['মৌলিক উপপাদ্যের প্রমাণ', 'Proofs of the basic theorems'] },
+    { t: 'p', x: ["মান বসিয়ে যা দেখেছ, তা সূত্র দিয়েও প্রমাণ করা যায়। এখানে শুধু পরিচিতি, পূরক ও বিভাজন সূত্র লাগবে।", "What you checked with values can also be proved with laws. Only the identity, complement and distributive laws are needed."] },
+    { t: 'p', x: ['**৪.** অপরিবর্তনীয় সূত্র (Idempotent): §A+A = A§', '**4.** Idempotent law (অপরিবর্তনীয়): §A+A = A§'] },
+    { t: 'prf', x: [['A+A'], ['(A+A).1', ['পরিচিতি', 'identity']], ["(A+A).(A+A')", s("§A+A' = 1§")], ["A+A.A'", ['বিভাজন', 'distributive']], ['A+0', s("§A.A' = 0§")], ['A', ['পরিচিতি', 'identity']]] },
+    { t: 'p', x: ['**৫.** অপরিবর্তনীয় সূত্র, গুণের রূপ: §A.A = A§', '**5.** Idempotent law, product form: §A.A = A§'] },
+    { t: 'prf', x: [['A.A'], ["A.A+A.A'", ['0 যোগ করে', 'add 0']], ["A.(A+A')", ['বিভাজন', 'distributive']], ['A.1', s("§A+A' = 1§")], ['A', ['পরিচিতি', 'identity']]] },
+    { t: 'exam', x: ['গুণের রূপের প্রমাণ যোগের রূপের দ্বৈত। $+$ ও $.$ বদলাও, 0 ও 1 বদলাও, প্রতিটি ধাপ মিলে যাবে।', 'The product-form proof is the dual of the sum-form proof. Swap $+$ with $.$ and 0 with 1, and every step matches.'] },
+  ] },
+  { id: '5-4c', topic: 5, blocks: [
+    { t: 'h', x: ['আরও কিছু প্রমাণ', 'More proofs'] },
+    { t: 'p', x: ['**৬.** কর্তৃত্ব সূত্র (Null): §A+1 = 1§', '**6.** Null law (কর্তৃত্ব): §A+1 = 1§'] },
+    { t: 'prf', x: [['A+1'], ["(A+1).(A+A')", ['1 দিয়ে গুণ', 'multiply by 1']], ["A+1.A'", ['বিভাজন', 'distributive']], ["A+A'", ['পরিচিতি', 'identity']], ['1', ['পূরক', 'complement']]] },
+    { t: 'p', x: ['**৭.** কর্তৃত্ব সূত্র, গুণের রূপ: §A.0 = 0§', '**7.** Null law, product form: §A.0 = 0§'] },
+    { t: 'prf', x: [['A.0'], ["A.0+A.A'", ['0 যোগ করে', 'add 0']], ["A.(0+A')", ['বিভাজন', 'distributive']], ["A.A'", ['পরিচিতি', 'identity']], ['0', ['পূরক', 'complement']]] },
+    { t: 'p', x: ['**৮.** সহায়ক সূত্র, গুণের রূপ: §A.(A+B) = A§', '**8.** Absorption, product form: §A.(A+B) = A§'] },
+    { t: 'prf', x: [['A.(A+B)'], ['A.A+A.B', ['বিভাজন', 'distributive']], ['A+A.B', s('§A.A = A§')], ['A', s('§A+A.B = A§')]] },
+  ] },
+  { id: '5-4d', topic: 5, blocks: [
+    { t: 'h', x: ['সহায়ক ও মিশ্র সূত্রের প্রমাণ', 'Absorption and combined proofs'] },
+    { t: 'p', x: ["**৯.** §A.(A'+B) = A.B§", "**9.** §A.(A'+B) = A.B§"] },
+    { t: 'prf', x: [["A.(A'+B)"], ["A.A'+A.B", ['বিভাজন', 'distributive']], ['0+A.B', s("§A.A' = 0§")], ['A.B', ['পরিচিতি', 'identity']]] },
+    { t: 'p', x: ["**১০.** §(A+B).(A+B') = A§", "**10.** §(A+B).(A+B') = A§"] },
+    { t: 'prf', x: [["(A+B).(A+B')"], ["A+B.B'", ['বিভাজন, দ্বিতীয় রূপ', 'distributive, second form']], ['A+0', s("§B.B' = 0§")], ['A', ['পরিচিতি', 'identity']]] },
+    { t: 'p', x: ["**১১.** বাড়তি পদ বাদ: §A.B+A'.C+B.C = A.B+A'.C§", "**11.** Dropping a redundant term: §A.B+A'.C+B.C = A.B+A'.C§"] },
+    { t: 'prf', x: [["A.B+A'.C+B.C"], ["A.B+A'.C+B.C.(A+A')", ['1 দিয়ে গুণ', 'multiply by 1']], ["A.B+A'.C+A.B.C+A'.B.C", ['বিভাজন', 'distributive']], ["A.B.(1+C)+A'.C.(1+B)", ['সাধারণ অংশ', 'common parts']], ["A.B+A'.C", ['কর্তৃত্ব, পরিচিতি', 'null, identity']]] },
+  ] },
   { id: '5-5', topic: 5, blocks: [
     { t: 'h', x: ['সারণি দিয়ে প্রমাণ', 'Proof by table'] },
-    { t: 'p', x: ['দুই চলকের বিন্যাস চারটি, তিন চলকের আটটি। প্রতিটিতে দুই পক্ষ মিললে উপপাদ্য প্রমাণিত। কলামগুলো বাম থেকে ডানে পূরণ করো।', 'Two variables have four combinations and three have eight. If both sides agree in all of them, the theorem is proved. Fill the columns from left to right.'] },
+    { t: 'p', x: ['দুই চলকের বিন্যাস চারটি। চারটিতেই দুই পক্ষ মিললে উপপাদ্য প্রমাণিত। কলামগুলো বাম থেকে ডানে পূরণ করো।', 'Two variables have four combinations. If both sides agree in all four, the theorem is proved. Fill the columns from left to right.'] },
     { t: 'w', w: 'pf-a', cap: ['একটি সূত্র বেছে নাও, তারপর কলাম পূরণ করো', 'Choose a theorem, then fill in the columns'] },
+    { t: 'exam', x: ['সূত্র দিয়ে ও সারণি দিয়ে, দুইভাবেই অনুশীলন করো। প্রশ্নে "সত্যক সারণির সাহায্যে" বলা থাকলে সূত্র দিয়ে প্রমাণ চলবে না।', 'Practise both ways. If a question says "using a truth table", a proof by laws will not do.'] },
+  ] },
+  { id: '5-5b', topic: 5, blocks: [
+    { t: 'h', x: ['তিন চলকের উপপাদ্য, সারণি দিয়ে', 'Three-variable theorems by table'] },
+    { t: 'w', w: 'pf-a3', cap: ['আট সারির প্রতিটিতে দুই পক্ষ মিলিয়ে দেখো', 'Compare both sides in all eight rows'] },
   ] },
   { id: '5-6', topic: 5, title: ['অনুশীলন', 'Practice'], blocks: [
     { t: 'sum', x: ['উপপাদ্য হলো প্রমাণিত সমতা। প্রায় প্রতিটির একটি যোগের ও একটি গুণের রূপ আছে। প্রমাণ করা যায় মান বসিয়ে, সূত্র দিয়ে বা সারণি দিয়ে।', 'A theorem is a proved equality. Almost every one has a sum form and a product form. You can prove it by values, by laws or by a table.'] },

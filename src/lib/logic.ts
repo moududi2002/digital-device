@@ -160,3 +160,26 @@ export function evalSteps(start: Node): EvalStep[] {
   }
   return out
 }
+
+/** দুই বা তার বেশি ইনপুটের গেট */
+export function gateN(op: Op, xs: Bit[]): Bit {
+  const all = xs.every(Boolean), any = xs.some(Boolean), odd = xs.reduce<number>((n, x) => n ^ x, 0)
+  const v = { AND: all, OR: any, NOT: !xs[0], NAND: !all, NOR: !any, XOR: !!odd, XNOR: !odd }[op]
+  return v ? 1 : 0
+}
+
+/** রাশির ভেতরের ছোট রাশিগুলো, হিসাবের ক্রমে; শেষটি পুরো রাশি */
+export function subExpressions(n: Node): Node[] {
+  const out: Node[] = [], seen = new Set<string>()
+  const walk = (x: Node) => {
+    if (x.k === 'const' || x.k === 'var') return
+    walk(x.a)
+    if (x.k !== 'not') walk(x.b)
+    const key = toText(x)
+    if (!seen.has(key)) { seen.add(key); out.push({ ...x, paren: false }) }
+  }
+  walk(n)
+  // আগে সব পূরক, তারপর বাকিগুলো; নির্ভরতা ঠিক থাকে, কারণ শুধু চলকের পূরকই সামনে আসে
+  const simple = out.filter((x) => x.k === 'not' && x.a.k === 'var'), rest = out.filter((x) => !simple.includes(x))
+  return [...simple, ...rest]
+}
