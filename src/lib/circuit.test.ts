@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { combinations, evaluate, gateN, parse, subExpressions, toEnv, toText, variables, type Bit, type Node, type Op } from './logic'
-import { netFromNode, runNet } from './netlist'
+import { mergeInverters, netFromNode, runNet } from './netlist'
 import { GH, GW, layout } from './layout'
 
 let seed = 11
@@ -47,5 +47,31 @@ describe('বর্তনী', () => {
     }
     process.stdout.write(`circuits with two signals drawn on one line: ${shared}\n`)
     expect(shared).toBe(0)
+  })
+})
+
+import { boardFromNet, connect, expression, makesLoop, values, type Board } from './board'
+describe('বর্তনী বানানোর বোর্ড', () => {
+  it('equation → board → equation keeps the value, and live values agree', () => {
+    for (let i = 0; i < 600; i++) {
+      const n = make(2 + rnd(3), 2 + rnd(3)), vars = variables(n), b = boardFromNet(i % 2 ? mergeInverters(netFromNode(n)) : netFromNode(n)), out = b.nodes.find((x) => x.t === 'out')!
+      const e = expression(b, out.id)!
+      for (const bits of combinations(vars.length)) {
+        const env = toEnv(vars, bits as Bit[])
+        expect(evaluate(e, env)).toBe(evaluate(n, env))
+        const live: Board = { ...b, nodes: b.nodes.map((x) => (x.t === 'in' ? { ...x, v: env[x.name] } : x)) }
+        expect(values(live).get(out.id)).toBe(evaluate(n, env))
+      }
+      for (const w of b.wires) expect(w.pts!.length).toBeGreaterThan(1)
+    }
+  })
+  it('loops are refused, a new wire replaces the old one, open pins give null', () => {
+    const g = (id: string) => ({ id, t: 'AND' as const, x: 0, y: 0, name: '', n: 2 })
+    let b: Board = { nodes: [{ id: 'a', t: 'in', x: 0, y: 0, name: 'A', n: 0, v: 1 }, g('p'), g('q')], wires: [] }
+    b = connect(b, 'a', 'p', 0) as Board; b = connect(b, 'p', 'q', 0) as Board
+    expect(values(b).get('p')).toBe(null); expect(expression(b, 'q')).toBe(null)
+    expect(connect(b, 'q', 'p', 1)).toBe('loop'); expect(connect(b, 'p', 'p', 1)).toBe('loop'); expect(makesLoop(b, 'a', 'q')).toBe(false)
+    b = connect(b, 'a', 'q', 0) as Board
+    expect(b.wires.filter((w) => w.to === 'q').length).toBe(1)
   })
 })

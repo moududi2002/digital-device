@@ -8,6 +8,8 @@ import { GatePicker, SwitchPicker } from './widgets/GateSim'
 import { Combos, Compare, Evaluator, VoltageMeter } from './widgets/Basics'
 import { DeMorgan, DualMaker, Proof, Simplifier } from './widgets/Laws'
 import { Equiv, GateWall, Mystery, TruthLab } from './widgets/Truth'
+import { Builder } from './widgets/Builder'
+import { Equivalence, Forms, SwapGate } from './widgets/Convert'
 import { UniLab } from './widgets/Universal'
 import { PROOFS } from './content/proofs'
 
@@ -118,7 +120,11 @@ function Drawer({ children, close, title, closeLabel }: { children: ReactNode; c
 function Lab({ t }: { t: (bn: string, en: string) => string }) {
   const topic = (n: number) => <a href={`#/p/${pageOfTopic(n)}`}>{t('এই বিষয়টি বইয়ে পড়ো', 'Read this topic in the book')}</a>
   const items: [string, string, number, ReactNode][] = [
+    [t('বর্তনী বানানোর ক্যানভাস', 'Circuit builder'), t('তালিকা থেকে গেট টেনে বসাও, পিন থেকে পিনে তার দাও। সমীকরণ নিজে থেকেই দেখাবে।', 'Drag gates from the list and connect pin to pin. The equation appears by itself.'), 25, <Builder key="bd" save="board-lab" />],
     [t('সর্বজনীন গেট ল্যাব', 'Universal gate lab'), t('যেকোনো রাশি শুধু NAND অথবা শুধু NOR দিয়ে বানাও।', 'Build any expression with NAND alone or NOR alone.'), 17, <UniLab key="ul" />],
+    [t('SOP ও POS', 'SOP and POS'), t('একই সারণি থেকে দুই আকারের সমীকরণ।', 'Two forms of equation from the same table.'), 24, <Forms key="fo" />],
+    [t('বর্তনী সমতুল্য কি না', 'Are two circuits equivalent?'), t('দুটি রাশি লিখে বর্তনী ও আউটপুট মেলাও।', 'Type two expressions and compare their circuits.'), 28, <Equivalence key="eqi" />],
+    [t('গেট বদলাও', 'Swap a gate'), t('কোন গেট বদলালে চাওয়া আউটপুট পাওয়া যায়, খুঁজে বের করো।', 'Find which gate to change to get the wanted output.'), 27, <SwapGate key="sw" />],
     [t('সত্যক সারণি ল্যাব', 'Truth table lab'), t('সমীকরণ থেকে সারণি, আবার সারণি থেকে সমীকরণ।', 'From equation to table, and from table back to equation.'), 11, <TruthLab key="tl" />],
     [t('সাতটি লজিক গেট', 'Seven logic gates'), t('ইনপুট বদলাও, সংকেতের পথ আর সারণির সারি মিলিয়ে দেখো।', 'Change the inputs and follow the signal and the table row.'), 13, <GatePicker key="g" ops={['AND', 'OR', 'NOT', 'NAND', 'NOR', 'XOR', 'XNOR']} />],
     [t('একই ইনপুট, সাত আউটপুট', 'Same inputs, seven outputs'), t('কোন কোন গেট একসঙ্গে জ্বলে দেখো।', 'See which gates are on together.'), 16, <GateWall key="w" />],
@@ -134,5 +140,5 @@ function Lab({ t }: { t: (bn: string, en: string) => string }) {
     [t('দুই বীজগণিতের তুলনা', 'Two algebras compared'), t('কোন মানে ফল আলাদা হয় খুঁজে বের করো।', 'Find where the results differ.'), 1, <Compare key="m" />],
     [t('ভোল্টেজ থেকে বিট', 'From voltage to bit'), t('কোন ভোল্টেজ 0 আর কোনটি 1, স্লাইডারে দেখো।', 'Use the slider to see which voltages mean 0 and which mean 1.'), 1, <VoltageMeter key="v" />],
   ]
-  return <main className="lab"><h1>{t('পরীক্ষাগার', 'Laboratory')}</h1><div className="lab-g">{items.map(([h, d, n, w]) => <section key={h}><h2>{h}</h2><p>{d} {topic(n)}</p>{w}</section>)}</div></main>
+  return <main className="lab"><h1>{t('পরীক্ষাগার', 'Laboratory')}</h1><div className="lab-g">{items.map(([h, d, n, w], i) => <section key={h} className={i === 0 ? 'wide' : ''}><h2>{h}</h2><p>{d} {topic(n)}</p>{w}</section>)}</div></main>
 }

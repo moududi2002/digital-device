@@ -8,6 +8,8 @@ import { GateSim, SwitchLamp, eqOf } from '../widgets/GateSim'
 import { Combos, Compare, ConstVar, Evaluator, TrueFalse, VoltageMeter } from '../widgets/Basics'
 import { BarBreaker, DeMorgan, DualMaker, Proof, Simplifier, TheoremTry } from '../widgets/Laws'
 import { EqToTable, Equiv, FillTable, GateWall, Mystery, Pattern, TableToEq } from '../widgets/Truth'
+import { Builder } from '../widgets/Builder'
+import { Cover, Equivalence, Forms, Multi, StepCircuit, SwapGate } from '../widgets/Convert'
 import { UniGate, UniLab, UniNots } from '../widgets/Universal'
 import type { Uni } from '../lib/universal'
 import { PROOFS } from '../content/proofs'
@@ -17,6 +19,8 @@ const WIDGETS: Record<Exclude<Widget, UniWidget>, () => React.JSX.Element> = {
   volt: () => <VoltageMeter />, tf: () => <TrueFalse />, cmp: () => <Compare />, cv: () => <ConstVar />, combos: () => <Combos />,
   eval: () => <Evaluator />, puzzle: () => <Evaluator start="A.B + B.C + A.C" samples={[]} hint={false} />,
   th: () => <TheoremTry />, dual: () => <DualMaker />, dm: () => <DeMorgan />, bar: () => <BarBreaker />,
+  cover: () => <Cover />, forms: () => <Forms />, builder: () => <Builder />, swap: () => <SwapGate />, equal: () => <Equivalence />, multi: () => <Multi />,
+  stepb: () => <StepCircuit dir="build" list={["A'.B+C", "(A+B.C')'.B'", "A'.B.C+A.B'.C+A.B.C'"]} />, stept: () => <StepCircuit dir="trace" list={["(A'+B).C", "(A'.B+B'.C')'", "((A+B)'.(B+C)')'"]} />,
   nots: () => <UniNots />, t2e2: () => <TableToEq vars={2} />,
   nandp: () => <EqToTable start="((A.A)'.(B.B)')'" samples={[]} />,
   e2t: () => <EqToTable />, t2e: () => <TableToEq />, pattern: () => <Pattern />, fill: () => <FillTable />, wall: () => <GateWall />, mystery: () => <Mystery />,

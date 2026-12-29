@@ -14,6 +14,8 @@ export interface Laid {
   outs: { name: string; from: string; x: number; y: number }[]
   wires: Wire[]
   dots: { net: string; level: number; x: number; y: number }[]
+  /** প্রতিটি সংযোগের পুরো পথ: কোন উৎস থেকে কোন গেটের কত নম্বর পিনে */
+  links: { from: string; to: string; pin: number; pts: [number, number][] }[]
 }
 const pinDy = (i: number, n: number) => (n === 1 ? 0 : (i / (n - 1) - 0.5) * (n === 2 ? 32 : 42) * SCALE)
 
@@ -51,7 +53,7 @@ export function layout(net: Net): Laid {
     const n = make(g.id, level.get(g.id)!, GH, 'gate'); node.set(g.id, n)
     n.ins = g.in.map((x, i) => ({ from: reach(x, n.level - 1), dy: pinDy(i, g.in.length) }))
   }
-  const outs = net.outs.map((o) => { const n = make(o.name, last, 46, 'out'); n.ins = [{ from: reach(o.from, last - 1), dy: 0 }]; return n })
+  const outs = net.outs.map((o) => { const n = make(o.name, last, net.outs.length > 1 ? 66 : 46, 'out'); n.ins = [{ from: reach(o.from, last - 1), dy: 0 }]; return n })
   const users = new Map<N, { to: N; dy: number }[]>()
   for (const c of cols) for (const n of c) for (const i of n.ins) users.set(i.from, [...(users.get(i.from) ?? []), { to: n, dy: i.dy }])
 
@@ -87,13 +89,15 @@ export function layout(net: Net): Laid {
   for (const n of cols.flat()) n.y = Math.round((n.y - top + 8) * 2) / 2
 
   // তার বসানো
+  const seg = new Map<string, [number, number][]>()
+  const segKey = (n: N, pin: number) => `${n.kind}:${n.id}@${n.level}#${pin}`
   let wires: Wire[] = [], dots: Laid['dots'] = [], x = 30, X: number[] = [0]
   const route = (): N | null => {
   let stuck: N | null = null
   wires = []; dots = []; x = 30; X = [0]
   for (let l = 1; l <= last; l++) {
-    const nets = new Map<N, { y: number }[]>()
-    for (const n of cols[l]) for (const i of n.ins) nets.set(i.from, [...(nets.get(i.from) ?? []), { y: n.y + i.dy }])
+    const nets = new Map<N, { y: number; key: string }[]>()
+    for (const n of cols[l]) n.ins.forEach((i, pin) => nets.set(i.from, [...(nets.get(i.from) ?? []), { y: n.y + i.dy, key: segKey(n, pin) }]))
     const bent = [...nets].filter(([s, ps]) => ps.some((p) => Math.abs(p.y - s.y) > 0.01)).map(([s, ps]) => ({ s, ps, dir: Math.sign(mean(ps.map((p) => p.y), 0) - s.y) }))
     bent.sort((a, b) => a.dir - b.dir || (a.dir > 0 ? b.s.y - a.s.y : a.s.y - b.s.y))
     // একই উচ্চতায় দুটি তার যেন গায়ে গায়ে না পড়ে
@@ -110,6 +114,7 @@ export function layout(net: Net): Laid {
       for (const p of ps) {
         const end = x1 + (cols[l].some((n) => n.kind === 'gate' && Math.abs(p.y - n.y) < n.h / 2) ? 7 : 0)
         const pts: [number, number][] = Math.abs(p.y - s.y) < 0.01 ? [[x0, s.y], [end, p.y]] : [[x0, s.y], [tx, s.y], [tx, p.y], [end, p.y]]
+        seg.set(p.key, pts)
         wires.push({ net: s.id, level: l, pts, d: 'M' + pts.map((q) => q.join(' ')).join('L') })
       }
       if (ps.length > 1 && k >= 0) {
@@ -127,7 +132,10 @@ export function layout(net: Net): Laid {
   // আটকে গেলে উৎস গেটটি সামান্য সরিয়ে আবার চেষ্টা; ফাঁক PAD এর চেয়ে কম সরানো হয়
   const moved = new Map<N, number>()
   for (let it = 0, s = route(); s && it < 12; it++, s = route()) { const k = (moved.get(s) ?? 0) + 1; if (k > 2) break; moved.set(s, k); s.y += 5 }
+  const path = (n: N, pin: number): [number, number][] => { const own = seg.get(segKey(n, pin))!, f = n.ins[pin].from; return f.kind === 'pass' ? [...path(f, 0), ...own] : own }
+  const links = cols.flat().filter((n) => n.kind === 'gate' || n.kind === 'out').flatMap((n) => n.ins.map((i, pin) => { let s = i.from; while (s.kind === 'pass') s = s.ins[0].from; return { from: s.id, to: n.id, pin, pts: path(n, pin) } }))
   return {
+    links,
     w: x + 6, h: Math.max(...cols.flat().map((n) => n.y + (n.kind === 'out' ? 38 : n.h / 2))) + 8, levels: last, wires, dots,
     gates: cols.flat().filter((n) => n.kind === 'gate').map((n) => ({ id: n.id, x: X[n.level], y: n.y - GH / 2, level: n.level })),
     inputs: cols[0].map((n) => ({ id: n.id, x: 14, y: n.y })),
