@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Block, Mcq, UniWidget, Widget } from '../content/types'
+import type { Block, GateWidget, Mcq, UniWidget, Widget } from '../content/types'
 import { num, useLang, useT, type Tx } from '../lib/i18n'
 import type { Op } from '../lib/logic'
 import { Eq, Fmt } from './Fmt'
@@ -15,6 +15,9 @@ import { Counter, ModRing, ParallelReg, ShiftReg } from '../widgets/Registers'
 import { ModelTest } from '../widgets/ModelTest'
 import { Chain, Decoder, Encoder } from '../widgets/Devices'
 import { FFSymbols, FlipFlop, Latch, Predict } from '../widgets/FlipFlops'
+import { GateSignal, GateSymbols } from '../widgets/Gates'
+import { Derive, DeriveTabs } from '../widgets/Derive'
+import type { CaseId } from '../content/derive'
 import { UniGate, UniLab, UniNots } from '../widgets/Universal'
 import type { Uni } from '../lib/universal'
 import { PROOFS } from '../content/proofs'
@@ -22,7 +25,14 @@ import { LAWTABLE, type LawGroup } from '../content/lawtable'
 
 const HalfTabs = () => { const t = useT(); return <Adder kinds={[['ha', t('XOR ও AND', 'XOR and AND')], ['ha-basic', t('মৌলিক গেট', 'Basic gates')]]} /> }
 
-const WIDGETS: Record<Exclude<Widget, UniWidget>, () => React.JSX.Element> = {
+const STEPS: Tx[] = [['সংজ্ঞা', 'Definition'], ['প্রতীক', 'Symbol'], ['লাইভ সার্কিট ও সত্যক সারণি', 'Live circuit and truth table'], ['সমীকরণ', 'Equation'], ['সুইচিং সার্কিট', 'Switching circuit'], ['ডিজিটাল সিগন্যাল', 'Digital signal']]
+/** sym-OR, swt-OR, sig-OR, dv-ha-S, dvc-OR */
+function gateWidget(w: string) {
+  const i = w.indexOf('-'), k = w.slice(0, i), v = w.slice(i + 1)
+  return k === 'sym' ? <GateSymbols op={v as Op} /> : k === 'swt' ? <SwitchLamp op={v as Op} /> : k === 'sig' ? <GateSignal op={v as Op} /> : k === 'dvs' ? <DeriveTabs set={v} /> : k === 'dv' || k === 'dvc' ? <Derive id={v as CaseId} check={k === 'dvc'} /> : null
+}
+type Plain = Exclude<Widget, UniWidget | GateWidget>
+const WIDGETS: Record<Plain, () => React.JSX.Element> = {
   volt: () => <VoltageMeter />, tf: () => <TrueFalse />, cmp: () => <Compare />, cv: () => <ConstVar />, combos: () => <Combos />,
   eval: () => <Evaluator />, puzzle: () => <Evaluator start="A.B + B.C + A.C" samples={[]} hint={false} />,
   th: () => <TheoremTry />, dual: () => <DualMaker />, dm: () => <DeMorgan />, bar: () => <BarBreaker />,
@@ -44,6 +54,8 @@ const WIDGETS: Record<Exclude<Widget, UniWidget>, () => React.JSX.Element> = {
   'sw-AND': () => <SwitchLamp op="AND" />, 'sw-OR': () => <SwitchLamp op="OR" />, 'sw-NOT': () => <SwitchLamp op="NOT" />,
   'gate-AND': () => <GateSim op="AND" />, 'gate-OR': () => <GateSim op="OR" />, 'gate-NOT': () => <GateSim op="NOT" />,
 }
+
+function Step({ n }: { n: number }) { const t = useT(), lang = useLang(); return <h4 className="step"><i>{lang === 'bn' ? '০' : '0'}{num(n, lang)}</i>{t(STEPS[n - 1])}</h4> }
 
 function Quiz({ items, from = 1 }: { items: Mcq[]; from?: number }) {
   const t = useT(), lang = useLang()
@@ -105,6 +117,7 @@ export function BlockView({ b }: { b: Block }) {
     case 'ol': return <ol>{b.x.map((x, i) => <li key={i}><Fmt s={t(x)} /></li>)}</ol>
     case 'eq': return <div className="eqs">{b.x.map((x, i) => <div key={i}><Eq src={x} /></div>)}</div>
     case 'sym': return <SymbolTable />
+    case 'step': return <Step n={b.n} />
     case 'laws': return <>{b.g.map((g) => <LawTable key={g} g={g} />)}</>
     case 'prf': return <div className="prf">{b.x.map(([e, r], i) => <div key={i}><span className="lhs">{i > 0 && '='}</span><Eq src={e} />{r && <em>{<Fmt s={t(r)} />}</em>}</div>)}</div>
     case 'tbl': return (
@@ -115,7 +128,8 @@ export function BlockView({ b }: { b: Block }) {
     case 'w': {
       const [k, m, op] = b.w.split(':')
       if (m) return <Figure cap={b.cap}>{k === 'ul' ? <UniLab fixed={m as Uni} start={m === 'NAND' ? "A.B + C'" : '(A+B).C'} /> : <UniGate mode={m as Uni} op={(op ?? (m === 'NAND' ? 'XOR' : 'XNOR')) as Op} four={k === 'u4'} />}</Figure>
-      const W = WIDGETS[b.w as Exclude<Widget, UniWidget>]; return <Figure cap={b.cap}><W /></Figure> }
+      const G = gateWidget(b.w); if (G) return <Figure cap={b.cap}>{G}</Figure>
+      const W = WIDGETS[b.w as Plain]; return <Figure cap={b.cap}><W /></Figure> }
     case 'mcq': return <Quiz items={b.x} from={b.from} />
     case 'qa': return <div className="qa">{b.x.map((x, i) => <details key={i}><summary><Fmt s={t(x.q)} /></summary><p><Fmt s={t(x.a)} /></p></details>)}</div>
     case 'cq': return (

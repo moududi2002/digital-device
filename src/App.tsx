@@ -9,6 +9,8 @@ import { Combos, Compare, Evaluator, VoltageMeter } from './widgets/Basics'
 import { DeMorgan, DualMaker, Proof, Simplifier } from './widgets/Laws'
 import { Equiv, GateWall, Mystery, TruthLab } from './widgets/Truth'
 import { Builder } from './widgets/Builder'
+import { DeriveTabs } from './widgets/Derive'
+import { SignalPicker } from './widgets/Gates'
 import { Equivalence, Forms, SwapGate } from './widgets/Convert'
 import { AdderLab, ColumnAdd, Parallel, Race, SerialAdder, TwoHalf } from './widgets/Adders'
 import { CounterLab, ModRing, ParallelReg, ShiftReg } from './widgets/Registers'
@@ -142,6 +144,7 @@ function Lab({ t }: { t: (bn: string, en: string) => string }) {
     [t('Q কত হবে?', 'What will Q be?'), t('পালসের পরে Q এর মান বলো।', 'Say the value of Q after the pulse.'), 32, <Predict key="pr" />],
     [t('সর্বজনীন গেট ল্যাব', 'Universal gate lab'), t('যেকোনো রাশি শুধু NAND অথবা শুধু NOR দিয়ে বানাও।', 'Build any expression with NAND alone or NOR alone.'), 17, <UniLab key="ul" />],
     [t('SOP ও POS', 'SOP and POS'), t('একই সারণি থেকে দুই আকারের সমীকরণ।', 'Two forms of equation from the same table.'), 24, <Forms key="fo" />],
+    [t('সাত গেটে SOP ও POS', 'SOP and POS on the seven gates'), t('গেট বেছে নাও, সারণি থেকে দুই আকারের সমীকরণ বের করে মিলিয়ে দেখো।', 'Pick a gate, derive both forms from its table and check them.'), 24, <DeriveTabs key="dg" set="gates" />],
     [t('বর্তনী সমতুল্য কি না', 'Are two circuits equivalent?'), t('দুটি রাশি লিখে বর্তনী ও আউটপুট মেলাও।', 'Type two expressions and compare their circuits.'), 28, <Equivalence key="eqi" />],
     [t('গেট বদলাও', 'Swap a gate'), t('কোন গেট বদলালে চাওয়া আউটপুট পাওয়া যায়, খুঁজে বের করো।', 'Find which gate to change to get the wanted output.'), 27, <SwapGate key="sw" />],
     [t('সত্যক সারণি ল্যাব', 'Truth table lab'), t('সমীকরণ থেকে সারণি, আবার সারণি থেকে সমীকরণ।', 'From equation to table, and from table back to equation.'), 11, <TruthLab key="tl" />],
@@ -151,6 +154,7 @@ function Lab({ t }: { t: (bn: string, en: string) => string }) {
     [t('লুকানো গেট', 'Hidden gate'), t('সারণি দেখে গেটের নাম বলো।', 'Name the gate from its table.'), 16, <Mystery key="my" />],
     [t('ধাপে ধাপে সরলীকরণ', 'Step-by-step simplifier'), t('একটি রাশি লেখো। প্রতি ধাপে কোন সূত্র লাগল এবং কেন, তা দেখাবে।', 'Type an expression. Each step shows which law was used and why.'), 6, <Simplifier key="si" />],
     [t('রাশির মান নির্ণয়', 'Expression evaluator'), t('যেকোনো বুলিয়ান রাশি লিখে ধাপে ধাপে মান বের করো।', 'Type any Boolean expression and work out its value step by step.'), 2, <Evaluator key="e" />],
+    [t('ডিজিটাল সিগন্যাল', 'Digital signals'), t('ইনপুটের তরঙ্গ বদলাও, গেটের আউটপুটের তরঙ্গ দেখো।', 'Change the input waves and watch the output wave of the gate.'), 13, <SignalPicker key="sg" />],
     [t('সুইচের বর্তনী', 'Switch circuits'), t('ছবির সুইচ বা নিচের টগল চাপো।', 'Press a switch in the drawing or a toggle below it.'), 4, <SwitchPicker key="s" />],
     [t('ডি-মরগ্যানের সূত্র', "De Morgan's theorems"), t('একই ইনপুটে দুটি বর্তনীর আউটপুট মেলাও।', 'Compare two circuits with the same inputs.'), 8, <DeMorgan key="dm" />],
     [t('সারণি দিয়ে প্রমাণ', 'Proof by truth table'), t('একটি সূত্র বেছে নিয়ে কলামগুলো একে একে পূরণ করো।', 'Choose a theorem and fill in the columns one by one.'), 9, <Proof key="pf" items={[...PROOFS.d2, ...PROOFS.a, ...PROOFS.a3, ...PROOFS.d3]} />],

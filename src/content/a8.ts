@@ -26,6 +26,17 @@ export const A8: Page[] = [
     { t: 'h', x: ['সমীকরণ মনে রাখতে হয় না', 'No need to memorise'] },
     { t: 'p', x: ['লাইনের নম্বরটি বাইনারিতে লেখো। যে ঘরে 1, সেই আউটপুটের OR গেটে লাইনটি যাবে। 2 মানে 10, তাই $I_2$ যায় কেবল $A$ তে। 3 মানে 11, তাই $I_3$ যায় দুটিতেই।', 'Write the line number in binary. Wherever there is a 1, the line goes to that OR gate. 2 is 10, so $I_2$ goes only to $A$. 3 is 11, so $I_3$ goes to both.'] },
   ] },
+  { id: '29-2b', topic: 29, blocks: [
+    { t: 'h', x: ['সারণি থেকে A এর সমীকরণ', 'From the table to the equation of A'] },
+    { t: 'p', x: ['সারণি থেকে সমীকরণ বের করার দুই পথই এখানে চালিয়ে দেখি। যে সারিতে $A = 1$, তার **মিনটার্ম** যোগ করলে SOP। যে সারিতে $A = 0$, তার **ম্যাক্সটার্ম** গুণ করলে POS।', 'Let us follow both routes from table to equation. Adding the **minterms** of rows where $A = 1$ gives SOP. Multiplying the **maxterms** of rows where $A = 0$ gives POS.'] },
+    { t: 'w', w: 'dv-enc-A', cap: ['সারিতে চাপ দাও, পদটি কীভাবে হলো দেখাবে', 'Press a row to see how its term is made'] },
+    { t: 'p', x: ["মিনটার্মটি ছোট হয় কেন? $I_2 = 1$ হলে বাকি তিন লাইন নিজে থেকেই 0। তাই $I_0'.I_1'.I_2.I_3'$ বলা আর শুধু $I_2$ বলা একই কথা। এক সময়ে একটি লাইন 1 হওয়ার শর্তটিই সমীকরণকে ছোট করে।", "Why does the minterm shrink? When $I_2 = 1$ the other three lines must be 0. So $I_0'.I_1'.I_2.I_3'$ says no more than $I_2$ does. The one-line-at-a-time condition is what shortens the equation."] },
+  ] },
+  { id: '29-2c', topic: 29, blocks: [
+    { t: 'h', x: ['সারণি থেকে B এর সমীকরণ', 'From the table to the equation of B'] },
+    { t: 'w', w: 'dv-enc-B', cap: ['একই চার সারি, এবার B এর কলাম দেখে', 'The same four rows, now reading the B column'] },
+    { t: 'p', x: ['এখানে মিলটা লক্ষ করো। $B = 1$ যে দুই সারিতে, তার লাইন $I_1$ ও $I_3$। 1 এবং 3, দুটি নম্বরই বিজোড়, আর বিজোড় সংখ্যার শেষ বিট 1।', 'Notice the pattern. The rows with $B = 1$ belong to $I_1$ and $I_3$. Both 1 and 3 are odd, and the last bit of an odd number is 1.'] },
+  ] },
   { id: '29-3', topic: 29, blocks: [
     { t: 'h', x: ['4-থেকে-2 এনকোডার চালাও', 'Run the 4-to-2 encoder'] },
     { t: 'w', w: 'enc4', cap: ['একটি লাইন চাপো, কোডটি আউটপুটে আসবে', 'Press a line and its code appears at the output'] },
@@ -61,6 +72,12 @@ export const A8: Page[] = [
     { t: 'p', x: ['প্রতিটি আউটপুট একটিমাত্র সারিতে 1। ২৪ নম্বর বিষয়ের ভাষায়, প্রতিটি আউটপুট একটি **মিনটার্ম**।', 'Each output is 1 in exactly one row. In the words of topic 24, every output is a **minterm**.'] },
     { t: 'eq', x: ["D_0 = A'.B'", "D_1 = A'.B", "D_2 = A.B'", 'D_3 = A.B'] },
     { t: 'p', x: ['তাই লাগে ২টি NOT আর ৪টি AND গেট।', 'So it needs 2 NOT gates and 4 AND gates.'] },
+  ] },
+  { id: '30-1b', topic: 30, blocks: [
+    { t: 'h', x: ['ডিকোডারে মিনটার্ম ও ম্যাক্সটার্ম', 'Minterms and maxterms in the decoder'] },
+    { t: 'p', x: ['চারটি আউটপুটের প্রতিটির জন্য আলাদা সমীকরণ। একটি আউটপুট বেছে নিয়ে তার কলাম ধরে এগোও।', 'Each of the four outputs has its own equation. Pick an output and work down its column.'] },
+    { t: 'w', w: 'dvs-dec', cap: ['সারিতে চাপ দাও, পদটি কীভাবে হলো দেখাবে', 'Press a row to see how its term is made'] },
+    { t: 'p', x: ['প্রতিটি কলামে 1 একটিই, তাই SOP এ একটি মিনটার্ম আর সেটিই পূর্ণ সমীকরণ। POS এ আসে তিনটি ম্যাক্সটার্ম, সরল করলে সেই একই পদ। তাই ডিকোডারের জন্য SOP সহজ, আর এক একটি আউটপুট মানে এক একটি AND গেট।', 'Each column has a single 1, so the SOP is one minterm and that is already the full equation. The POS has three maxterms and simplifies to the same term. So SOP is the easy route for a decoder, and each output is one AND gate.'] },
   ] },
   { id: '30-2', topic: 30, blocks: [
     { t: 'h', x: ['2-থেকে-4 ডিকোডার চালাও', 'Run the 2-to-4 decoder'] },

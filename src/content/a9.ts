@@ -35,6 +35,20 @@ export const A9: Page[] = [
     { t: 'p', x: ['এতে আগের ঘরের ক্যারি ঢোকানোর পথ নেই। তাই কয়েক অঙ্কের সংখ্যা যোগে কেবল সবচেয়ে ডানের ঘরে এটি চলে, কাজের অর্ধেকটা যেন বাকি থাকে।', 'It has no way to take in the carry from the previous column. For longer numbers it works only in the right-most column, so half the job is still left.'] },
     { t: 'exam', x: ['উত্তরে দাও সংজ্ঞা, সত্যক সারণি, সমীকরণ ও বর্তনী।', 'Give the definition, truth table, equations and circuit.'] },
   ] },
+  { id: '34-1b', topic: 34, blocks: [
+    { t: 'h', x: ['যোগফল S: টেবিল থেকে সমীকরণ', 'Sum S: from the table to the equation'] },
+    { t: 'ul', x: [
+      ['**মিনটার্ম**: $S = 1$ এর সারি। মান 1 হলে চলক, 0 হলে পূরক, তারপর গুণ। মিনটার্মগুলো যোগ করলে SOP।', '**Minterm**: a row with $S = 1$. Take the variable for 1, its complement for 0, and multiply. Add the minterms to get SOP.'],
+      ['**ম্যাক্সটার্ম**: $S = 0$ এর সারি। মান 0 হলে চলক, 1 হলে পূরক, তারপর যোগ। ম্যাক্সটার্মগুলো গুণ করলে POS।', '**Maxterm**: a row with $S = 0$. Take the variable for 0, its complement for 1, and add. Multiply the maxterms to get POS.'],
+    ] },
+    { t: 'w', w: 'dv-ha-S', cap: ['সারিতে চাপ দাও, পদটি কীভাবে হলো দেখাবে', 'Press a row to see how its term is made'] },
+    { t: 'p', x: ['দুই পথে গিয়ে একই ফল: $S = A⊕B$।', 'Both routes end at the same place: $S = A⊕B$.'] },
+  ] },
+  { id: '34-1c', topic: 34, blocks: [
+    { t: 'h', x: ['ক্যারি C: টেবিল থেকে সমীকরণ', 'Carry C: from the table to the equation'] },
+    { t: 'w', w: 'dv-ha-C', cap: ['ক্যারির কলামে 1 একটিই, তাই মিনটার্মও একটি', 'The carry column has a single 1, so there is one minterm'] },
+    { t: 'p', x: ['SOP এ এক ধাপেই $C = A.B$। POS এ তিনটি ম্যাক্সটার্ম সরল করতে হয়। তাই কলামে 1 কম থাকলে SOP, আর 0 কম থাকলে POS ধরলে কাজ কমে।', 'SOP gives $C = A.B$ in one step, while POS needs three maxterms simplified. So use SOP when a column has few 1s and POS when it has few 0s.'] },
+  ] },
   { id: '34-2', topic: 34, blocks: [
     { t: 'h', x: ['হাফ অ্যাডার চালাও', 'Run the half adder'] },
     { t: 'w', w: 'ha', cap: ['একই সারণি, দুই রকম বর্তনী', 'One table, two circuits'] },
@@ -64,6 +78,14 @@ export const A9: Page[] = [
     { t: 'tbl', mono: true, head: [s('A'), s('B'), s('$C_i$'), s('S'), s('$C_o$')], rows: T(FA) },
     { t: 'p', x: ['মনে রাখার উপায়: 1 এর সংখ্যা **বিজোড়** হলে $S = 1$। 1 এর সংখ্যা **দুই বা তিন** হলে $C_o = 1$।', 'To remember it: $S = 1$ when the number of 1s is **odd**. $C_o = 1$ when there are **two or three** 1s.'] },
     { t: 'eq', x: ["S = A'.B'.C_i+A'.B.C_i'+A.B'.C_i'+A.B.C_i", "C_o = A'.B.C_i+A.B'.C_i+A.B.C_i'+A.B.C_i"] },
+  ] },
+  { id: '35-1b', topic: 35, blocks: [
+    { t: 'h', x: ['যোগফল S: টেবিল থেকে সমীকরণ', 'Sum S: from the table to the equation'] },
+    { t: 'w', w: 'dv-fa-S', cap: ['চারটি মিনটার্ম, চারটি ম্যাক্সটার্ম, একই ফল', 'Four minterms, four maxterms, one result'] },
+  ] },
+  { id: '35-1c', topic: 35, blocks: [
+    { t: 'h', x: ['ক্যারি: টেবিল থেকে সমীকরণ', 'Carry: from the table to the equation'] },
+    { t: 'w', w: 'dv-fa-C', cap: ['অর্থাৎ যেকোনো দুটি ইনপুট 1 হলেই ক্যারি আসে', 'In words: a carry appears when any two inputs are 1'] },
   ] },
   { id: '35-2', topic: 35, blocks: [
     { t: 'h', x: ['যোগফলের সরলীকরণ', 'Simplifying the sum'] },

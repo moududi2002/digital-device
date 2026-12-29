@@ -383,3 +383,17 @@ svg .lab.sm { font-size: 13.5px; font-weight: 560; } .habox { fill: #f4f8f6; str
 .mt .opts .pick { border-color: var(--cloth); background: #dfeae5; } .mt-s { font-size: 1.25em; font-weight: 700; color: var(--cloth); } .mt .tbl { background: #fff; } .time { font-variant-numeric: tabular-nums; font-weight: 650; }
 @media (max-width: 700px) { .acts { margin-left: 0; } .ringw, .ctr { grid-template-columns: 1fr; } .mt-n { grid-template-columns: repeat(7, 1fr); } .mt-n button { min-height: 2.3em; } .ring { max-width: 15em; } }
 .fb a { color: var(--cloth); font-weight: 560; } .fb.bad, .opts .bad { color: var(--ink); }
+
+/* ── গেটের ছয় অংশ, এবং সারণি থেকে সমীকরণ */
+.body > h4.step { margin-top: .55em; }
+h4.step { display: flex; align-items: center; gap: .55em; font: 640 1.04em/1.3 var(--ui); color: var(--cloth); } h4.step i { font-style: normal; font-size: .82em; background: var(--cloth); color: #fff; border-radius: .3em; padding: .12em .5em; }
+.body > h4.step + * { margin-top: .4em; }
+.gsyms { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .6em; } .gsyms > div { background: #fff; padding: .35em .5em; text-align: center; } .gsym { display: flex; align-items: center; justify-content: center; gap: .1em; } .gsym svg { width: 8.6em; flex: none; } .gsym .eq { font-size: 1.05em; white-space: nowrap; } .gsyms small { color: var(--soft); }
+.sw text.sm { font-size: 12px; font-weight: 500; }
+.gsig { background: #fff; padding: .4em .5em; } .gsig svg { width: 100%; display: block; } .gsig .now { fill: #fff1c4; } .gsig .edge { stroke-dasharray: 2 4; } .waves .wt { font-size: 10.5px; fill: var(--soft); } .gsig .wn { fill: var(--soft); font-size: 12.5px; } .gsig .wn.on { fill: var(--ink); font-size: 15px; } .gsig .hit { cursor: pointer; fill: transparent; } .gsig .hit:focus-visible { outline: 2px solid var(--cloth); }
+.dcols.one { grid-template-columns: 1fr; } .dcols.one h5 .link { float: right; } .derive:has(.one) .tt td { padding-block: .06em; }
+.gsig-b { display: flex; flex-wrap: wrap; gap: .4em .8em; align-items: center; margin-top: .35em; } .gsig-b > span { margin-left: auto; font-weight: 600; }
+.derive > * + * { margin-top: .45em; } .derive .tt tr.one td { background: #fff4d0; } .derive .tt tr.zero td { background: #eef2f1; } .derive .tt tr.sel td { box-shadow: inset 0 2px 0 var(--cloth), inset 0 -2px 0 var(--cloth); } .derive .tt tbody tr { cursor: pointer; } .derive .yes { color: var(--ok); font-weight: 700; } .derive .no { color: var(--bad); }
+.dw { font-size: .94em; min-height: 1.5em; } .dcols { display: grid; grid-template-columns: 1fr 1fr; gap: .5em; } .dcols > div { background: #fff; padding: .35em .6em .45em; min-width: 0; border-top: 3px solid #e2b93c; } .dcols > .pos { border-top-color: #8fa39b; } .derive h5 { font: 650 1em/1.4 var(--ui); margin: 0; } .derive h5 small { font-weight: 450; color: var(--soft); }
+.dl > div { display: grid; grid-template-columns: auto 1fr; gap: .35em; } .dl em { font-style: normal; font: 450 .82em var(--ui); color: var(--one-ink); margin-left: .5em; } .dl .fin { font-weight: 700; } .dl .fin em { font-weight: 450; }
+@media (max-width: 700px) { .dcols { grid-template-columns: 1fr; } .dcols.one .dl { clear: both; } .gsyms { grid-auto-flow: row; } }
