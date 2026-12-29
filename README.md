@@ -25,6 +25,8 @@ npm run build    # dist/ ফোল্ডারে চূড়ান্ত ফ�
 | `src/lib/board.ts` | নিজে বর্তনী বানানোর ক্যানভাসের হিসাব |
 | `src/lib/coder.ts`, `flipflop.ts` | এনকোডার, ডিকোডার ও ফ্লিপ-ফ্লপের হিসাব |
 | `src/lib/adder.ts` | হাফ, ফুল, সিরিয়াল ও প্যারালাল অ্যাডার |
+| `src/lib/register.ts` | রেজিস্টার ও কাউন্টারের হিসাব |
+| `src/content/model.ts` | মডেল টেস্টের প্রশ্ন |
 | `src/lib/universal.ts` | শুধু NAND বা শুধু NOR এ রূপান্তর |
 | `src/lib/minimize.ts` | ক্ষুদ্রতম SOP বের করা |
 | `src/content/` | বইয়ের লেখা। প্রতিটি টেক্সট `[বাংলা, English]` জোড়ায় |

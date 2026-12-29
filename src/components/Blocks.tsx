@@ -11,6 +11,8 @@ import { EqToTable, Equiv, FillTable, GateWall, Mystery, Pattern, TableToEq } fr
 import { Builder } from '../widgets/Builder'
 import { Cover, Equivalence, Forms, Multi, StepCircuit, SwapGate } from '../widgets/Convert'
 import { Adder, ColumnAdd, Parallel, Race, SerialAdder, TwoHalf } from '../widgets/Adders'
+import { Counter, ModRing, ParallelReg, ShiftReg } from '../widgets/Registers'
+import { ModelTest } from '../widgets/ModelTest'
 import { Chain, Decoder, Encoder } from '../widgets/Devices'
 import { FFSymbols, FlipFlop, Latch, Predict } from '../widgets/FlipFlops'
 import { UniGate, UniLab, UniNots } from '../widgets/Universal'
@@ -24,6 +26,8 @@ const WIDGETS: Record<Exclude<Widget, UniWidget>, () => React.JSX.Element> = {
   volt: () => <VoltageMeter />, tf: () => <TrueFalse />, cmp: () => <Compare />, cv: () => <ConstVar />, combos: () => <Combos />,
   eval: () => <Evaluator />, puzzle: () => <Evaluator start="A.B + B.C + A.C" samples={[]} hint={false} />,
   th: () => <TheoremTry />, dual: () => <DualMaker />, dm: () => <DeMorgan />, bar: () => <BarBreaker />,
+  preg: () => <ParallelReg />, sreg: () => <ShiftReg />, ring: () => <ModRing />, ripple: () => <Counter kind="ripple" />, sync: () => <Counter kind="sync" />, model: () => <ModelTest />,
+  simp3: () => <Simplifier samples={["(A+B).(A+B').(A'+C)", "A.B.C+A.B'.C+A'", "(A'+C)'+(B+D')'", "C.(B+C).(A+B+C)", "(A.B+C).(A.B+D)", "(A+B)'+A'.B'.C"]} />,
   coladd: () => <ColumnAdd />, ha: () => <HalfTabs />, fa: () => <Adder kinds={[['fa', '']]} />, twoha: () => <TwoHalf />, par: () => <Parallel />, ser: () => <SerialAdder />, race: () => <Race />,
   'ha-nand': () => <Adder kinds={[['ha-nand', '']]} />, 'ha-nor': () => <Adder kinds={[['ha-nor', '']]} />, 'fa-nand': () => <Adder kinds={[['fa-nand', '']]} />, 'fa-nor': () => <Adder kinds={[['fa-nor', '']]} />,
   enc4: () => <Encoder w={2} />, enc8: () => <Encoder w={3} />, dec4: () => <Decoder w={2} />, dec8: () => <Decoder w={3} />, chain: () => <Chain />, latch: () => <Latch />, ffsym: () => <FFSymbols />, predict: () => <Predict />,

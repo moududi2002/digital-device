@@ -311,10 +311,4 @@ export const A9: Page[] = [
     ] },
     { t: 'p', x: ['দুই পৃষ্ঠায় ৮টির মধ্যে ৬টির কম ঠিক হলে ৩৫ ও ৩৬ নম্বর বিষয় আরেকবার পড়ো।', 'Fewer than 6 of 8 right? Read topics 35 and 36 again.'] },
   ] },
-  { id: 'next', title: ['এরপর', 'What comes next'], open: true, blocks: [
-    { t: 'p', x: ['অ্যাডার শেষ। বাকি দুটি যন্ত্র **রেজিস্টার** ও **কাউন্টার**, দুটিই ফ্লিপ-ফ্লপ দিয়ে তৈরি। তারপর পুরো অধ্যায়ের মডেল টেস্ট।', 'The adders are done. Two devices remain, the **register** and the **counter**, both built from flip-flops. After them comes a model test on the whole chapter.'] },
-    { t: 'h', x: ['তার আগে একটি ধাঁধা', 'A puzzle before then'] },
-    { t: 'p', x: ['একটি T ফ্লিপ-ফ্লপে $T = 1$ রেখে পালস দিলে $Q$ হয় 0, 1, 0, 1। যদি প্রতিবার $Q$ যখন 1 থেকে 0 হয়, তখন দ্বিতীয় একটি T ফ্লিপ-ফ্লপ উল্টায়, তবে দুটি মিলে কী তৈরি হয়?', 'A T flip-flop with $T = 1$ gives $Q$ = 0, 1, 0, 1 as pulses arrive. Suppose a second T flip-flop flips each time the first goes from 1 to 0. What do the two make together?'] },
-    { t: 'qa', x: [{ q: ['উত্তর দেখো', 'See the answer'], a: ['দ্বিতীয়টি বামে, প্রথমটি ডানে লিখলে পাবে 00, 01, 10, 11, তারপর আবার 00। অর্থাৎ 0, 1, 2, 3 গোনা হচ্ছে। এটিই ২ বিটের কাউন্টার।', 'Write the second on the left and the first on the right: 00, 01, 10, 11, then 00 again. It counts 0, 1, 2, 3. This is a 2-bit counter.'] }] },
-  ] },
 ]

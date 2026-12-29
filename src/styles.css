@@ -57,7 +57,7 @@ input { font: inherit; }
 .paper header { display: flex; justify-content: space-between; gap: 1em; margin: 1.75em 3.2em 0; padding-bottom: .35em; border-bottom: 1px solid var(--ink); font: 500 .78em/1.4 var(--ui); }
 .paper.right header { flex-direction: row-reverse; }
 .paper .no { font-weight: 650; }
-.body { flex: 1; min-height: 0; overflow: hidden auto; padding: 1.1em 3.2em 1.6em; scrollbar-width: thin; scrollbar-color: #b9c6c0 transparent; }
+.body { flex: 1; min-height: 0; overflow: hidden auto; padding: 1.1em 3.2em .9em; scrollbar-width: thin; scrollbar-color: #b9c6c0 transparent; }
 .body > * + * { margin-top: .62em; }
 
 /* ── লেখা */
@@ -372,3 +372,14 @@ svg .lab.sm { font-size: 13.5px; font-weight: 560; } .habox { fill: #f4f8f6; str
 .colw { display: grid; grid-template-columns: auto 1fr; gap: 1.2em; align-items: center; } .col { border-collapse: collapse; background: #fff; font-size: 1.25em; } .col th { font: 560 .7em var(--ui); color: var(--soft); text-align: right; padding: 0 .8em; } .col td { width: 1.7em; height: 1.55em; text-align: center; font-weight: 600; } .col .cy td { font-size: .8em; color: var(--one-ink); } .col .tot td { border-top: 2px solid var(--ink); } .col .hl { background: var(--one-bg); }
 .race { display: grid; gap: .6em; } .race > div { background: #fff; padding: .4em .7em; } .strip { display: grid; gap: .2em; margin: .3em 0; } .strip i { font-style: normal; font-weight: 650; text-align: center; background: #eef2f0; border-radius: .2em; height: 1.7em; line-height: 1.8em; } .strip .v0 { background: #d3ddd9; } .strip .v1 { background: #ffd45c; } .good { color: var(--ok); }
 @media (max-width: 700px) { .add .swipe { display: block; } .add > div > .circuit svg { max-width: none; } .add .toggles .btn, .two-b { margin-left: 0; } .ttwo.ser, .colw { grid-template-columns: 1fr; } .add .circuit .lab.sm { font-size: 17px; } .add .circuit .lab { font-size: 19px; } }
+
+/* ── ধাপ ৮: রেজিস্টার, কাউন্টার, মডেল টেস্ট */
+.habox.solid { stroke-dasharray: none; stroke-width: 2.2; } .acts { margin-left: auto; display: flex; gap: .5em; align-items: center; flex-wrap: wrap; } .acts .btn { margin: 0 !important; } .btn.alt { background: #fff; color: var(--cloth); border: 1.5px solid var(--cloth); } .btn.alt:hover { background: var(--tint); } .nb { fill: #fff; stroke: var(--cloth); stroke-width: 2; }
+.tape { display: flex; flex-wrap: wrap; gap: .3em; align-items: center; } .tape i { font-style: normal; font-weight: 650; min-width: 1.6em; text-align: center; border-radius: .2em; background: #d3ddd9; } .tape .v1 { background: #ffd45c; } .tape em { font-style: normal; color: var(--soft); } .tape .link { margin-left: auto; }
+.ring { max-width: 17em; margin: 0 auto; } .ring .arc path { fill: none; stroke: #8fa39b; stroke-width: 1.8; } .ring .st circle { fill: #fff; stroke: var(--cloth); stroke-width: 1.8; } .ring .st text { font-weight: 600; } .ring .st.on circle { fill: #ffd45c; stroke: var(--one); stroke-width: 3; } .ring .big { font-size: 38px; font-weight: 700; fill: var(--cloth); }
+.ringw { grid-template-columns: 1.2fr 1fr; } .ringw > div > * + * { margin-top: .5em; } .ringw ul { padding-left: 1.2em; }
+.ctr { display: grid; grid-template-columns: 1fr 2fr; gap: .8em; align-items: center; } .ctr .wavebox { padding: .4em .5em; } .cnt { font-size: 1.7em; font-weight: 700; color: var(--cloth); } .cnt small { font-size: .62em; font-weight: 600; color: var(--soft); }
+.mt > * + * { margin-top: .6em; } .mt-top { display: flex; gap: .8em; align-items: center; justify-content: space-between; flex-wrap: wrap; } .mt-n { display: grid; grid-template-columns: repeat(13, 1fr); gap: .25em; } .mt-n button { min-height: 1.95em; border-radius: .25em; background: #fff; border: 1.5px solid var(--line); font-weight: 600; } .mt-n .a { background: #cfe0d9; border-color: #9dbbb0; } .mt-n .ok { background: #cfeed8; border-color: var(--ok); } .mt-n .bad { background: #f6d5d2; border-color: var(--bad); } .mt-n [aria-current=true] { outline: 2.5px solid var(--cloth); outline-offset: 1px; }
+.mt .opts .pick { border-color: var(--cloth); background: #dfeae5; } .mt-s { font-size: 1.25em; font-weight: 700; color: var(--cloth); } .mt .tbl { background: #fff; } .time { font-variant-numeric: tabular-nums; font-weight: 650; }
+@media (max-width: 700px) { .acts { margin-left: 0; } .ringw, .ctr { grid-template-columns: 1fr; } .mt-n { grid-template-columns: repeat(7, 1fr); } .mt-n button { min-height: 2.3em; } .ring { max-width: 15em; } }
+.fb a { color: var(--cloth); font-weight: 560; } .fb.bad, .opts .bad { color: var(--ink); }

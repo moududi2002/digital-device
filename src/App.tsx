@@ -11,6 +11,7 @@ import { Equiv, GateWall, Mystery, TruthLab } from './widgets/Truth'
 import { Builder } from './widgets/Builder'
 import { Equivalence, Forms, SwapGate } from './widgets/Convert'
 import { AdderLab, ColumnAdd, Parallel, Race, SerialAdder, TwoHalf } from './widgets/Adders'
+import { CounterLab, ModRing, ParallelReg, ShiftReg } from './widgets/Registers'
 import { Chain, CoderLab } from './widgets/Devices'
 import { FFLab, Latch, Predict } from './widgets/FlipFlops'
 import { UniLab } from './widgets/Universal'
@@ -124,6 +125,10 @@ function Lab({ t }: { t: (bn: string, en: string) => string }) {
   const topic = (n: number) => <a href={`#/p/${pageOfTopic(n)}`}>{t('এই বিষয়টি বইয়ে পড়ো', 'Read this topic in the book')}</a>
   const items: [string, string, number, ReactNode][] = [
     [t('বর্তনী বানানোর ক্যানভাস', 'Circuit builder'), t('তালিকা থেকে গেট টেনে বসাও, পিন থেকে পিনে তার দাও। সমীকরণ নিজে থেকেই দেখাবে।', 'Drag gates from the list and connect pin to pin. The equation appears by itself.'), 25, <Builder key="bd" save="board-lab" />],
+    [t('কাউন্টার', 'Counter'), t('পালস দাও, ফ্লিপ-ফ্লপগুলো কীভাবে গোনে দেখো।', 'Send pulses and see how the flip-flops count.'), 47, <CounterLab key="cn" />],
+    [t('রেজিস্টার: লেখো ও পড়ো', 'Register: write and read'), t('পালসে চার বিট জমা হয়, পড়লেও থেকে যায়।', 'A pulse stores four bits, and reading leaves them there.'), 44, <ParallelReg key="pr4" />],
+    [t('শিফট রেজিস্টার', 'Shift register'), t('প্রতি পালসে বিট এক ঘর সরে।', 'Bits move one place on each pulse.'), 45, <ShiftReg key="sr4" />],
+    [t('মডিউলাস', 'Modulus'), t('কত পর্যন্ত গুনে কাউন্টার শূন্যে ফেরে।', 'How far a counter goes before it returns to zero.'), 46, <ModRing key="mr" />],
     [t('হাফ ও ফুল অ্যাডার', 'Half and full adder'), t('সাধারণ গেট, শুধু NAND বা শুধু NOR দিয়ে একই যোগ।', 'The same addition with ordinary gates, NAND only or NOR only.'), 34, <AdderLab key="ad" />],
     [t('দুই হাফ অ্যাডারে ফুল অ্যাডার', 'Full adder from two half adders'), t('প্রথমটির ফল দ্বিতীয়টিতে যায়, OR গেট শেষ ক্যারি বানায়।', 'The first feeds the second, and an OR gate makes the final carry.'), 36, <TwoHalf key="th2" />],
     [t('সিরিয়াল অ্যাডার', 'Serial adder'), t('প্রতি পালসে এক বিট করে যোগ।', 'One bit is added on each pulse.'), 41, <SerialAdder key="se" />],

@@ -15,7 +15,7 @@ export const A7: Page[] = [
     { t: 'h', x: ['উদাহরণ', 'Worked example'] },
     { t: 'tbl', mono: true, head: [s('A'), s('B'), s('Y'), ['গুণ পদ', 'Product term']], rows: [[s('0'), s('0'), s('0'), s('')], [s('0'), s('1'), s('1'), s("$A'.B$")], [s('1'), s('0'), s('1'), s("$A.B'$")], [s('1'), s('1'), s('0'), s('')]] },
     { t: 'p', x: ["আউটপুট 1 আছে দুটি সারিতে। তাই $Y = A'.B+A.B'$, অর্থাৎ $Y = A⊕B$।", "Two rows give 1, so $Y = A'.B+A.B'$, that is, $Y = A⊕B$."] },
-    { t: 'p', x: ["কেন কাজ করে? $A'.B$ পদটি **কেবল** 01 সারিতেই 1 হয়, অন্য কোথাও নয়। প্রতিটি পদ নিজের সারির দায়িত্ব নেয়, যোগ করলে সব সারি ঠিক হয়ে যায়।", "Why does it work? The term $A'.B$ is 1 **only** in row 01 and nowhere else. Each term looks after its own row, and adding them gets every row right."] },
+    { t: 'p', x: ["কেন কাজ করে? $A'.B$ পদটি **কেবল** 01 সারিতেই 1 হয়, অন্য কোথাও নয়। তাই পদগুলো যোগ করলে সব সারি ঠিক হয়ে যায়।", "Why does it work? The term $A'.B$ is 1 **only** in row 01 and nowhere else. So adding the terms gets every row right."] },
   ] },
   { id: '22-2', topic: 22, blocks: [
     { t: 'h', x: ['নিজের সারণি থেকে সমীকরণ', 'An equation from your own table'] },
@@ -150,7 +150,7 @@ export const A7: Page[] = [
     { t: 'h', x: ['সৃজনশীল প্রশ্ন', 'Board-style question'] },
     { t: 'cq', x: { stem: ["একটি অফিসে এসি চলে যদি কেউ ভেতরে থাকে ($P = 1$) এবং জানালা বন্ধ থাকে, অথবা রক্ষণাবেক্ষণের চাবি ($K = 1$) দেওয়া হয়। জানালা খোলা থাকলে $W = 1$।", 'An office AC runs if someone is inside ($P = 1$) and the window is closed, or if the maintenance key ($K = 1$) is on. An open window gives $W = 1$.'], parts: [
       { q: ['ক. SOP কী?', 'a. What is SOP?'], a: ['কয়েকটি গুণ পদের যোগফল আকারে লেখা বুলিয়ান রাশিকে SOP বা গুণের যোগ বলে।', 'A Boolean expression written as a sum of product terms.'] },
-      { q: ['খ. বর্তনী আঁকার আগে সমীকরণ সরল করা উচিত কেন?', 'b. Why simplify the equation before drawing the circuit?'], a: ['প্রতিটি অপারেশনের জন্য একটি গেট লাগে। রাশি ছোট হলে গেট কমে, তাই খরচ ও বিদ্যুৎ কম লাগে।', 'Each operation needs a gate, so a shorter expression costs less and uses less power.'] },
+      { q: ['খ. বর্তনী আঁকার আগে সমীকরণ সরল করা উচিত কেন?', 'b. Why simplify the equation before drawing the circuit?'], a: ['প্রতিটি অপারেশনের জন্য একটি গেট লাগে। রাশি ছোট হলে গেট কমে, তাই খরচ ও বিদ্যুৎ কম লাগে।', 'Each operation needs a gate, so a shorter one costs less.'] },
       { q: ['গ. এসি চালুর সমীকরণ লেখো এবং বর্তনীর গেটগুলো বর্ণনা করো।', 'c. Write the equation for the AC and describe the gates in the circuit.'], a: ["$Y = P.W'+K$। $W$ যায় NOT গেটে, তার আউটপুট ও $P$ যায় AND গেটে, AND এর আউটপুট ও $K$ যায় OR গেটে। মোট ৩টি গেট।", "$Y = P.W'+K$. $W$ goes to a NOT gate; its output and $P$ go to an AND gate; the AND output and $K$ go to an OR gate. That is 3 gates."] },
       { q: ['ঘ. বর্তনীটি শুধু NAND দিয়ে বানালে কয়টি গেট লাগবে? দেখাও।', 'd. How many gates if it is built with NAND only? Show it.'], a: ["§P.W'+K = ((P.W')'.K')'§। গেট: $W'$, $(P.W')'$, $K'$ এবং শেষেরটি, মোট ৪টি NAND।", "§P.W'+K = ((P.W')'.K')'§. The gates are $W'$, $(P.W')'$, $K'$ and the last one: 4 NANDs."] },
     ] } },

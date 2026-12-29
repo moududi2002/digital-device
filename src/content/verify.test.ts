@@ -6,6 +6,7 @@ import { LAWS } from './laws'
 import { PROOFS } from './proofs'
 import { MIN_GATES } from './universal'
 import { LAWTABLE } from './lawtable'
+import { MODEL } from './model'
 import { BREAKS } from '../widgets/Laws'
 
 // ইঞ্জিন থেকে স্বাধীনভাবে হাতে লেখা সত্যক সারণি: ইনপুট ক্রম 00, 01, 10, 11
@@ -42,6 +43,20 @@ describe('বইয়ের বিষয়বস্তু', () => {
   }
   PAGES.forEach((p) => walk(p.blocks, p.id))
   walk(Object.values(LAWS).map((l) => l.why), 'laws')
+  walk(MODEL.map((q) => [q.q, q.o, q.w]), 'model')
+
+  it('মডেল টেস্ট: ২৫টি প্রশ্ন, চারটি আলাদা উত্তর, আর সমতার প্রশ্নে কেবল একটি ঠিক', () => {
+    expect(MODEL.length).toBe(25)
+    let n = 0
+    for (const q of MODEL) {
+      expect(new Set(q.o.map((o) => o[1])).size, q.q[1]).toBe(4); expect(new Set(q.o.map((o) => o[0])).size, q.q[1]).toBe(4); expect(q.o[q.a]).toBeDefined(); expect(q.topic).toBeLessThanOrEqual(47)
+      const e = [...q.q[1].matchAll(/\$(.+?)\$/g)].map((m) => m[1])
+      if (!/simplify|equals/i.test(q.q[1]) || e.length !== 1) continue
+      q.o.forEach((o, i) => expect(equivalent(parse(e[0]), parse(o[1].replaceAll('$', ''))), `${q.q[1]} ${o[1]}`).toBe(i === q.a)); n++
+    }
+    expect(n).toBeGreaterThan(5)
+    for (let i = 0; i < 4; i++) expect(MODEL.filter((q) => q.a === i).length).toBeGreaterThan(4)
+  })
 
   it('every formula marked as an identity is true, and so is every constant equation', () => {
     let n = 0
