@@ -20,4 +20,4 @@ e.respondWith(caches.match(r,{ignoreVary:true}).then(m=>m||fetch(r)))})`
   }
 }
 
-export default defineConfig({ plugins: [react(), offline()], build: { target: 'es2022' } })
+export default defineConfig({ plugins: [react(), offline()], build: { target: 'es2022', chunkSizeWarningLimit: 1200 } })

@@ -1,8 +1,11 @@
 import type { Tx } from '../lib/i18n'
+import type { Op } from '../lib/logic'
 import type { LawGroup } from './lawtable'
 export interface Mcq { q: Tx; o: Tx[]; a: number; w: Tx }
 export interface Creative { stem: Tx; parts: { q: Tx; a: Tx }[] }
-export type Widget = 'volt' | 'tf' | 'cmp' | 'cv' | 'combos' | 'eval' | 'puzzle' | 'th' | 'pf-a3' | 'e2t' | 't2e' | 'pattern' | 'fill' | 'g3-AND' | 'g3-OR' | 'g3-NOT' | 'g3-NAND' | 'g3-NOR' | 'g3-XOR' | 'g3-XNOR' | 'eq-NAND' | 'eq-NOR' | 'eq-XOR' | 'eq-XNOR' | 'nandp' | 'wall' | 'mystery' | 'pf-a' | 'pf-d2' | 'pf-d3' | 'simp' | 'simp2' | 'dual' | 'dm' | 'bar' | 'sw-AND' | 'sw-OR' | 'sw-NOT' | 'gate-AND' | 'gate-OR' | 'gate-NOT'
+/** u:মোড:গেট = বইয়ের পাতার সর্বজনীন গেট; u4 = চার গেটের রূপ; ul = পূর্ণ ল্যাব */
+export type UniWidget = `u:${'NAND' | 'NOR'}:${Op}` | `u4:${'NAND' | 'NOR'}` | `ul:${'NAND' | 'NOR'}`
+export type Widget = UniWidget | 'volt' | 'tf' | 'cmp' | 'cv' | 'combos' | 'eval' | 'puzzle' | 'th' | 'pf-a3' | 'e2t' | 't2e' | 'pattern' | 'fill' | 'g3-AND' | 'g3-OR' | 'g3-NOT' | 'g3-NAND' | 'g3-NOR' | 'g3-XOR' | 'g3-XNOR' | 'eq-NAND' | 'eq-NOR' | 'eq-XOR' | 'eq-XNOR' | 'nandp' | 'nots' | 't2e2' | 'wall' | 'mystery' | 'pf-a' | 'pf-d2' | 'pf-d3' | 'simp' | 'simp2' | 'dual' | 'dm' | 'bar' | 'sw-AND' | 'sw-OR' | 'sw-NOT' | 'gate-AND' | 'gate-OR' | 'gate-NOT'
 export type Block =
   | { t: 'h' | 'p' | 'def' | 'exam' | 'sum'; x: Tx }
   | { t: 'ul' | 'ol'; x: Tx[] }

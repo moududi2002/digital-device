@@ -280,10 +280,4 @@ export const A5: Page[] = [
     ] },
     { t: 'p', x: ['দুই পৃষ্ঠায় ৮টির মধ্যে ৬টির কম ঠিক হলে "একই ইনপুট, সাত আউটপুট" চিত্রটি আরেকবার চালিয়ে দেখো।', 'If you got fewer than 6 of the 8 right, go back to "Same inputs, seven outputs" and work through it again.'] },
   ] },
-  { id: 'next', title: ['এরপর', 'What comes next'], open: true, blocks: [
-    { t: 'p', x: ['পরের অংশে শুধু NAND অথবা শুধু NOR দিয়ে সব গেট বানাবে।', 'Next: how NAND alone, or NOR alone, builds every other gate.'] },
-    { t: 'h', x: ['তার আগে একটি ধাঁধা', 'A puzzle before then'] },
-    { t: 'p', x: ["$((A.A)'.(B.B)')'$ রাশিটিতে আছে শুধু NAND। আউটপুট কলামটি কোন চেনা গেটের?", "The expression $((A.A)'.(B.B)')'$ uses only NAND. Which familiar gate has this output column?"] },
-    { t: 'w', w: 'nandp', cap: ['শেষ কলামটি পরিচিত লাগছে?', 'Does the last column look familiar?'] },
-  ] },
 ]

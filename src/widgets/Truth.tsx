@@ -46,10 +46,10 @@ export function EqToTable({ start = 'A.B + C', samples = ['A.B + C', "A'.B + A.B
 }
 
 /** সত্যক সারণি → সমীকরণ */
-export function TableToEq() {
+export function TableToEq({ vars: n0 = 3 }: { vars?: number }) {
   const t = useT(), lang = useLang()
-  const [n, setN] = useState(3)
-  const [out, setOut] = useState<Bit[]>([0, 0, 0, 1, 0, 1, 1, 1])
+  const [n, setN] = useState(n0)
+  const [out, setOut] = useState<Bit[]>(n0 === 2 ? [1, 0, 1, 1] : [0, 0, 0, 1, 0, 1, 1, 1])
   const vars = ['A', 'B', 'C', 'D'].slice(0, n), rows = combinations(n)
   const size = (k: number) => { setN(k); setOut(Array.from({ length: 2 ** k }, (_, i) => out[i] ?? 0)) }
   const term = (b: Bit[]): Node => b.map((x, i): Node => (x ? { k: 'var', n: vars[i] } : { k: 'not', a: { k: 'var', n: vars[i] } })).reduce((a, c) => ({ k: 'and', a, b: c, dot: true }))

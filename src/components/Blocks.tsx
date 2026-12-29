@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Block, Mcq, Widget } from '../content/types'
+import type { Block, Mcq, UniWidget, Widget } from '../content/types'
 import { num, useLang, useT, type Tx } from '../lib/i18n'
 import type { Op } from '../lib/logic'
 import { Eq, Fmt } from './Fmt'
@@ -8,13 +8,16 @@ import { GateSim, SwitchLamp, eqOf } from '../widgets/GateSim'
 import { Combos, Compare, ConstVar, Evaluator, TrueFalse, VoltageMeter } from '../widgets/Basics'
 import { BarBreaker, DeMorgan, DualMaker, Proof, Simplifier, TheoremTry } from '../widgets/Laws'
 import { EqToTable, Equiv, FillTable, GateWall, Mystery, Pattern, TableToEq } from '../widgets/Truth'
+import { UniGate, UniLab, UniNots } from '../widgets/Universal'
+import type { Uni } from '../lib/universal'
 import { PROOFS } from '../content/proofs'
 import { LAWTABLE, type LawGroup } from '../content/lawtable'
 
-const WIDGETS: Record<Widget, () => React.JSX.Element> = {
+const WIDGETS: Record<Exclude<Widget, UniWidget>, () => React.JSX.Element> = {
   volt: () => <VoltageMeter />, tf: () => <TrueFalse />, cmp: () => <Compare />, cv: () => <ConstVar />, combos: () => <Combos />,
   eval: () => <Evaluator />, puzzle: () => <Evaluator start="A.B + B.C + A.C" samples={[]} hint={false} />,
   th: () => <TheoremTry />, dual: () => <DualMaker />, dm: () => <DeMorgan />, bar: () => <BarBreaker />,
+  nots: () => <UniNots />, t2e2: () => <TableToEq vars={2} />,
   nandp: () => <EqToTable start="((A.A)'.(B.B)')'" samples={[]} />,
   e2t: () => <EqToTable />, t2e: () => <TableToEq />, pattern: () => <Pattern />, fill: () => <FillTable />, wall: () => <GateWall />, mystery: () => <Mystery />,
   'g3-AND': () => <GateSim op="AND" three />, 'g3-OR': () => <GateSim op="OR" three />, 'g3-NOT': () => <GateSim op="NOT" />, 'g3-NAND': () => <GateSim op="NAND" three />, 'g3-NOR': () => <GateSim op="NOR" three />, 'g3-XOR': () => <GateSim op="XOR" three />, 'g3-XNOR': () => <GateSim op="XNOR" three />,
@@ -92,7 +95,10 @@ export function BlockView({ b }: { b: Block }) {
         <thead><tr>{b.head.map((h, i) => <th key={i}><Fmt s={t(h)} /></th>)}</tr></thead>
         <tbody>{b.rows.map((r, i) => <tr key={i}>{r.map((c, k) => <td key={k}><Fmt s={t(c)} /></td>)}</tr>)}</tbody>
       </table>)
-    case 'w': { const W = WIDGETS[b.w]; return <Figure cap={b.cap}><W /></Figure> }
+    case 'w': {
+      const [k, m, op] = b.w.split(':')
+      if (m) return <Figure cap={b.cap}>{k === 'ul' ? <UniLab fixed={m as Uni} start={m === 'NAND' ? "A.B + C'" : '(A+B).C'} /> : <UniGate mode={m as Uni} op={(op ?? (m === 'NAND' ? 'XOR' : 'XNOR')) as Op} four={k === 'u4'} />}</Figure>
+      const W = WIDGETS[b.w as Exclude<Widget, UniWidget>]; return <Figure cap={b.cap}><W /></Figure> }
     case 'mcq': return <Quiz items={b.x} from={b.from} />
     case 'qa': return <div className="qa">{b.x.map((x, i) => <details key={i}><summary><Fmt s={t(x.q)} /></summary><p><Fmt s={t(x.a)} /></p></details>)}</div>
     case 'cq': return (

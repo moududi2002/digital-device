@@ -4,6 +4,7 @@ import { PAGES } from './book'
 import { TOPICS } from './toc'
 import { LAWS } from './laws'
 import { PROOFS } from './proofs'
+import { MIN_GATES } from './universal'
 import { LAWTABLE } from './lawtable'
 import { BREAKS } from '../widgets/Laws'
 
@@ -78,6 +79,11 @@ describe('বইয়ের বিষয়বস্তু', () => {
     for (const r of g.rows) g.head.slice(2).forEach((h, i) => expect(+r[i + 2][0], h[0]).toBe(gate(h[0] as Op, +r[0][0] as Bit, +r[1][0] as Bit)))
     const e = cells('12-2')
     for (const r of e.rows) { const env = toEnv(['A', 'B', 'C'], r.slice(0, 3).map((x) => +x[0] as Bit)); ["C'", 'A.B', "A.B+C'"].forEach((x, i) => expect(+r[i + 3][0]).toBe(evaluate(parse(x), env))) }
+  })
+  it('stated gate counts match the searched minimum', () => {
+    const b = PAGES.find((p) => p.id === 'rev-4')!.blocks!.find((x) => x.t === 'tbl')!
+    if (b.t !== 'tbl') throw new Error()
+    for (const r of b.rows) { const op = r[0][0] as keyof typeof MIN_GATES.NAND; expect([+r[1][1], +r[2][1]], op).toEqual([MIN_GATES.NAND[op], MIN_GATES.NOR[op]]) }
   })
   it('markers are balanced', () => { for (const [id, x] of strings) for (const c of ['$', '§']) expect(x.split(c).length % 2, `${id}: ${x}`).toBe(1) })
   it('quizzes have four options and a valid answer; ids are unique; page count is even', () => {

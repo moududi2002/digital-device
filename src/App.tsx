@@ -8,6 +8,7 @@ import { GatePicker, SwitchPicker } from './widgets/GateSim'
 import { Combos, Compare, Evaluator, VoltageMeter } from './widgets/Basics'
 import { DeMorgan, DualMaker, Proof, Simplifier } from './widgets/Laws'
 import { Equiv, GateWall, Mystery, TruthLab } from './widgets/Truth'
+import { UniLab } from './widgets/Universal'
 import { PROOFS } from './content/proofs'
 
 const store = { get: (k: string) => { try { return localStorage.getItem(k) } catch { return null } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* ব্যক্তিগত মোড */ } } }
@@ -117,6 +118,7 @@ function Drawer({ children, close, title, closeLabel }: { children: ReactNode; c
 function Lab({ t }: { t: (bn: string, en: string) => string }) {
   const topic = (n: number) => <a href={`#/p/${pageOfTopic(n)}`}>{t('এই বিষয়টি বইয়ে পড়ো', 'Read this topic in the book')}</a>
   const items: [string, string, number, ReactNode][] = [
+    [t('সর্বজনীন গেট ল্যাব', 'Universal gate lab'), t('যেকোনো রাশি শুধু NAND অথবা শুধু NOR দিয়ে বানাও।', 'Build any expression with NAND alone or NOR alone.'), 17, <UniLab key="ul" />],
     [t('সত্যক সারণি ল্যাব', 'Truth table lab'), t('সমীকরণ থেকে সারণি, আবার সারণি থেকে সমীকরণ।', 'From equation to table, and from table back to equation.'), 11, <TruthLab key="tl" />],
     [t('সাতটি লজিক গেট', 'Seven logic gates'), t('ইনপুট বদলাও, সংকেতের পথ আর সারণির সারি মিলিয়ে দেখো।', 'Change the inputs and follow the signal and the table row.'), 13, <GatePicker key="g" ops={['AND', 'OR', 'NOT', 'NAND', 'NOR', 'XOR', 'XNOR']} />],
     [t('একই ইনপুট, সাত আউটপুট', 'Same inputs, seven outputs'), t('কোন কোন গেট একসঙ্গে জ্বলে দেখো।', 'See which gates are on together.'), 16, <GateWall key="w" />],

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Bit, Op } from '../lib/logic'
 import { useT } from '../lib/i18n'
+import { Fmt } from '../components/Fmt'
 
 export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -84,5 +85,5 @@ export function Lamp({ x, y, on, label }: { x: number; y: number; on: boolean; l
 
 export function Figure({ cap, children }: { cap?: readonly [string, string]; children: ReactNode }) {
   const t = useT()
-  return <figure className="fig" data-nodrag>{children}{cap && <figcaption>{t(cap)}</figcaption>}</figure>
+  return <figure className="fig" data-nodrag>{children}{cap && <figcaption><Fmt s={t(cap)} /></figcaption>}</figure>
 }
