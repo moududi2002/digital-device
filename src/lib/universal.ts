@@ -1,5 +1,7 @@
-import { toText, type Node } from './logic'
+import { toText, variables, type Node } from './logic'
 import type { Gate, Net } from './netlist'
+import { cubesToNode, minimalSop, outputs } from './minimize'
+import { simplify } from './simplify'
 
 /** যেকোনো রাশিকে শুধু NAND বা শুধু NOR এ রূপান্তর: ধাপসহ রাশি এবং বর্তনী */
 export type Uni = 'NAND' | 'NOR'
@@ -103,3 +105,16 @@ export function gateExprs(net: Net): Record<string, Node> {
   return e
 }
 export const sameText = (a: Node, b: Node) => toText(a) === toText(b)
+
+/** একই মানের অন্য কোনো আকার থেকে শুরু করলে কম গেট লাগে কি না: সরল রূপ, গুণের যোগ, যোগের গুণ */
+export function betterStart(n: Node, mode: Uni): { from: Node; gates: number } | null {
+  const vars = variables(n), out = outputs(n, vars), count = (x: Node) => universalNet(convert(x, mode).end, mode).gates.length
+  const sop = cubesToNode(minimalSop(out, vars.length), vars)
+  // যোগের গুণ: পূরকের SOP এর উপর ডি-মরগ্যান
+  const cubes = minimalSop(out.map((x) => 1 - x), vars.length)
+  const sums = cubes.map((c) => c.flatMap((v, i): Node[] => (v === null ? [] : v ? [{ k: 'not', a: { k: 'var', n: vars[i] } }] : [{ k: 'var', n: vars[i] }])))
+  const pos: Node[] = sums.length && sums.every((x) => x.length) ? [sums.map((x) => x.reduce((a, b) => ({ k: 'or', a, b }))).reduce((a, b) => ({ k: 'and', a, b, dot: true }))] : []
+  const now = count(n)
+  const best = [simplify(n).end, sop, ...pos].map((from) => ({ from, gates: count(from) })).reduce((a, b) => (b.gates < a.gates ? b : a))
+  return best.gates < now ? best : null
+}

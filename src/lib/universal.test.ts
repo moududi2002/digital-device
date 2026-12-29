@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { combinations, equivalent, evaluate, parse, toEnv, toText, variables, type Bit, type Node } from './logic'
 import { runNet } from './netlist'
-import { convert, gateExprs, universalNet, type Uni } from './universal'
+import { betterStart, convert, gateExprs, universalNet, type Uni } from './universal'
 import { MIN_GATES, XOR4 } from '../content/universal'
 
 let seed = 5
@@ -44,6 +44,11 @@ describe('সর্বজনীন গেট', () => {
       for (const [op, k] of Object.entries(MIN_GATES[mode])) expect(best.get(T[op]), op).toBe(k)
     })
   }
+  it('the suggested rewrite is equivalent and matches the book answers', () => {
+    const g = (e: string, m: Uni) => { const n = parse(e), b = betterStart(n, m); if (b) expect(equivalent(n, b.from), e).toBe(true); return b?.gates ?? universalNet(convert(n, m).end, m).gates.length }
+    expect(g('(A+B).C', 'NAND')).toBe(3); expect(g("A.B'+C", 'NAND')).toBe(4); expect(g("A.B+A'.C", 'NAND')).toBe(4); expect(g("A.B+A'.C", 'NOR')).toBe(4); expect(g('A.B+C.D', 'NAND')).toBe(3)
+    for (let i = 0; i < 400; i++) { const n = make(3, 4); for (const m of ['NAND', 'NOR'] as Uni[]) { const b = betterStart(n, m); if (b) expect(equivalent(n, b.from)).toBe(true) } }
+  })
   it('hand-made XOR/XNOR circuits with 4 gates', () => {
     for (const [e, net] of [['A⊕B', XOR4.NAND], ["(A⊕B)'", XOR4.NOR]] as const) for (const [A, B] of combinations(2)) expect(runNet(net, { A, B })[net.outs[0].from]).toBe(evaluate(parse(e), { A, B }))
   })

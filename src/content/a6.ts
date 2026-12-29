@@ -241,6 +241,6 @@ export const A6: Page[] = [
     { t: 'p', x: ['খ অংশ শেষ। পরের অংশে সমীকরণ, সারণি ও বর্তনী, একটি থেকে অন্যটিতে যাওয়া শিখবে। সেখানে থাকবে নিজে গেট বসিয়ে তার জুড়ে বর্তনী বানানোর ক্যানভাস।', 'Next come equations, tables and circuits, with a canvas for building your own.'] },
     { t: 'h', x: ['তার আগে একটি ধাঁধা', 'A puzzle before then'] },
     { t: 'p', x: ['নিচে $Y$ কলামে নিজের পছন্দমতো 0 ও 1 বসাও। বইটি তার সমীকরণ বের করে দেবে। কীভাবে করছে, ধরতে পারো?', 'Fill column $Y$ with any 0s and 1s. The book finds the equation. Can you tell how?'] },
-    { t: 'w', w: 't2e2', cap: ['উত্তর আসবে পরের অংশের প্রথম বিষয়ে', 'The first topic of the next part explains it'] },
+    { t: 'w', w: 't2e2', cap: ['উত্তর পরের অংশে', 'Answer in the next part'] },
   ] },
 ]

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { combinations, equivalent, evaluate, gateN, parse, toEnv, toText, variables, type Bit, type Env, type Node, type Op } from '../lib/logic'
 import { runNet, type Net } from '../lib/netlist'
 import { layout } from '../lib/layout'
-import { convert, gateExprs, universalNet, type Uni, type UniLaw } from '../lib/universal'
+import { betterStart, convert, gateExprs, universalNet, type Uni, type UniLaw } from '../lib/universal'
 import { simplify } from '../lib/simplify'
 import { XOR4 } from '../content/universal'
 import { num, useLang, useT, type Tx } from '../lib/i18n'
@@ -70,9 +70,8 @@ export function UniLab({ fixed, start = 'A.B + C' }: { fixed?: Uni; start?: stri
   const x = useExpr(src, 4), node = 'node' in x ? x.node! : null, key = node ? src : ''
   const data = useMemo(() => {
     if (!node) return null
-    const c = convert(node, m), net = universalNet(c.end, m), simple = simplify(node).end
-    const net2 = universalNet(convert(simple, m).end, m)
-    return { ...c, net, less: net2.gates.length < net.gates.length ? { simple, k: net2.gates.length } : null }
+    const c = convert(node, m), net = universalNet(c.end, m), less = betterStart(node, m)
+    return { ...c, net, less }
   }, [key, m]) // eslint-disable-line
   const ops: Op[] = ['NOT', 'AND', 'OR', ...(m === 'NAND' ? ['NOR' as Op] : ['NAND' as Op]), 'XOR', 'XNOR']
   return (
@@ -86,7 +85,7 @@ export function UniLab({ fixed, start = 'A.B + C' }: { fixed?: Uni; start?: stri
   )
 }
 
-function Result({ node, mode, data, env, run, change, use, lang }: { node: Node; mode: Uni; data: { steps: { law: UniLaw; after: Node }[]; end: Node; net: Net; less: { simple: Node; k: number } | null }; env: Env; run: number; change: (k: string, b: Bit) => void; use: (s: string) => void; lang: 'bn' | 'en' }) {
+function Result({ node, mode, data, env, run, change, use, lang }: { node: Node; mode: Uni; data: { steps: { law: UniLaw; after: Node }[]; end: Node; net: Net; less: { from: Node; gates: number } | null }; env: Env; run: number; change: (k: string, b: Bit) => void; use: (s: string) => void; lang: 'bn' | 'en' }) {
   const t = useT()
   const [table, setTable] = useState(false)
   const n = useNumbers(data.net), vars = variables(node), rows = combinations(vars.length)
@@ -103,7 +102,7 @@ function Result({ node, mode, data, env, run, change, use, lang }: { node: Node;
       <Circuit net={data.net} env={env} run={run} numbers={n} />
       <GateList net={data.net} env={env} n={n} />
     </>}
-    {data.less && <p>{t(`আগে সরল করে নিলে ${mode} লাগবে ${num(data.less.k, lang)}টি: `, `Simplify first and only ${data.less.k} ${mode} gates are needed: `)}<Expr node={data.less.simple} /> <button type="button" className="link" onClick={() => use(toText(data.less!.simple))}>{t('সেটি দেখাও', 'Show it')}</button></p>}
+    {data.less && <p>{t(`আগে এভাবে লিখে নিলে ${mode} লাগবে ${num(data.less.gates, lang)}টি: `, `Rewrite it this way first and only ${data.less.gates} ${mode} gate${data.less.gates === 1 ? ' is' : 's are'} needed: `)}<Expr node={data.less.from} /> <button type="button" className="link" onClick={() => use(toText(data.less!.from))}>{t('সেটি দেখাও', 'Show it')}</button></p>}
     <p>{same && t(`যাচাই: ${num(rows.length, lang)}টি বিন্যাসের প্রতিটিতে মূল রাশি ও বর্তনীর আউটপুট মিলেছে।`, `Check: the circuit matches the original expression in all ${rows.length} combinations.`)} <button type="button" className="link" aria-expanded={table} onClick={() => setTable(!table)}>{table ? t('সারণি লুকাও', 'Hide table') : t('সারণি দেখাও', 'Show table')}</button></p>
     {table && <div className="scrollx"><table className="tt tight"><thead><tr>{vars.map((v) => <th key={v}>{v}</th>)}<th>{t('মূল রাশি', 'Original')}</th><th>{t(`${mode} বর্তনী`, `${mode} circuit`)}</th></tr></thead>
       <tbody>{rows.map((b) => { const e = toEnv(vars, b); return <tr key={b.join('')} className={vars.every((v) => (env[v] ?? 0) === e[v]) ? 'now' : ''}>{b.map((q, i) => <td key={i}>{q}</td>)}<td className="o">{evaluate(node, e)}</td><td className="o">{runNet(data.net, e)[data.net.outs[0].from]}</td></tr> })}</tbody></table></div>}
