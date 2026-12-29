@@ -23,6 +23,7 @@ npm run build    # dist/ ফোল্ডারে চূড়ান্ত ফ�
 | `src/lib/simplify.ts` | ধাপে ধাপে সরলীকরণ ও দ্বৈত রূপ |
 | `src/lib/netlist.ts`, `layout.ts` | রাশি থেকে বর্তনী বানানো ও আঁকা |
 | `src/lib/board.ts` | নিজে বর্তনী বানানোর ক্যানভাসের হিসাব |
+| `src/lib/coder.ts`, `flipflop.ts` | এনকোডার, ডিকোডার ও ফ্লিপ-ফ্লপের হিসাব |
 | `src/lib/universal.ts` | শুধু NAND বা শুধু NOR এ রূপান্তর |
 | `src/lib/minimize.ts` | ক্ষুদ্রতম SOP বের করা |
 | `src/content/` | বইয়ের লেখা। প্রতিটি টেক্সট `[বাংলা, English]` জোড়ায় |

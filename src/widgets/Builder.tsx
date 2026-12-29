@@ -176,7 +176,7 @@ export function Builder({ save = 'board', tasks = true }: { save?: string; tasks
         <rect width={V.w} height={V.h} fill="url(#dots)" className="dots" />
         {b.wires.map((w) => {
           const pts = wirePath(b, w), to = b.nodes.find((n) => n.id === w.to)!, last = pts.at(-1)!, d = line(isGate(to) ? [...pts, [last[0] + 6, last[1]]] : pts), v = vals.get(w.from) ?? null, on = sel?.k === 'wire' && sel.to === w.to && sel.pin === w.pin
-          return <g key={`${w.to}-${w.pin}`} className={on ? 'bw on' : 'bw'}>{v === null ? <path d={d} className="wire open" /> : <Wire d={d} v={v} p={p(w.from)} />}
+          return <g key={`${w.to}-${w.pin}`} className={on ? 'bw on' : 'bw'}>{v === null ? <path d={d} className="wire nil" /> : <Wire d={d} v={v} p={p(w.from)} />}
             <path d={d} className="hit" onPointerDown={(e) => { e.stopPropagation(); setPend(null); setSel({ k: 'wire', to: w.to, pin: w.pin }) }} /></g>
         })}
         {b.nodes.map((n) => {

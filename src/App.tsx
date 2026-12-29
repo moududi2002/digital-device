@@ -10,6 +10,8 @@ import { DeMorgan, DualMaker, Proof, Simplifier } from './widgets/Laws'
 import { Equiv, GateWall, Mystery, TruthLab } from './widgets/Truth'
 import { Builder } from './widgets/Builder'
 import { Equivalence, Forms, SwapGate } from './widgets/Convert'
+import { Chain, CoderLab } from './widgets/Devices'
+import { FFLab, Latch, Predict } from './widgets/FlipFlops'
 import { UniLab } from './widgets/Universal'
 import { PROOFS } from './content/proofs'
 
@@ -121,6 +123,11 @@ function Lab({ t }: { t: (bn: string, en: string) => string }) {
   const topic = (n: number) => <a href={`#/p/${pageOfTopic(n)}`}>{t('এই বিষয়টি বইয়ে পড়ো', 'Read this topic in the book')}</a>
   const items: [string, string, number, ReactNode][] = [
     [t('বর্তনী বানানোর ক্যানভাস', 'Circuit builder'), t('তালিকা থেকে গেট টেনে বসাও, পিন থেকে পিনে তার দাও। সমীকরণ নিজে থেকেই দেখাবে।', 'Drag gates from the list and connect pin to pin. The equation appears by itself.'), 25, <Builder key="bd" save="board-lab" />],
+    [t('ফ্লিপ-ফ্লপ', 'Flip-flops'), t('ইনপুট বসাও, ক্লক পালস দাও, Q কখন বদলায় দেখো।', 'Set the inputs, send a clock pulse and watch when Q changes.'), 32, <FFLab key="ff" />],
+    [t('এনকোডার ও ডিকোডার', 'Encoder and decoder'), t('একটি লাইন থেকে কোড, আবার কোড থেকে লাইন।', 'From a line to a code, and from a code back to a line.'), 29, <CoderLab key="cd" />],
+    [t('কী থেকে বাতি', 'From key to lamp'), t('এনকোডার ও ডিকোডার একসঙ্গে: আট লাইনের খবর যায় তিন তারে।', 'Encoder and decoder together: three wires carry the news of eight lines.'), 30, <Chain key="ch" />],
+    [t('SR ল্যাচ', 'SR latch'), t('ইনপুট সরিয়ে নিলেও মান থেকে যায়।', 'The value stays even after the input is released.'), 31, <Latch key="la" />],
+    [t('Q কত হবে?', 'What will Q be?'), t('পালসের পরে Q এর মান বলো।', 'Say the value of Q after the pulse.'), 32, <Predict key="pr" />],
     [t('সর্বজনীন গেট ল্যাব', 'Universal gate lab'), t('যেকোনো রাশি শুধু NAND অথবা শুধু NOR দিয়ে বানাও।', 'Build any expression with NAND alone or NOR alone.'), 17, <UniLab key="ul" />],
     [t('SOP ও POS', 'SOP and POS'), t('একই সারণি থেকে দুই আকারের সমীকরণ।', 'Two forms of equation from the same table.'), 24, <Forms key="fo" />],
     [t('বর্তনী সমতুল্য কি না', 'Are two circuits equivalent?'), t('দুটি রাশি লিখে বর্তনী ও আউটপুট মেলাও।', 'Type two expressions and compare their circuits.'), 28, <Equivalence key="eqi" />],

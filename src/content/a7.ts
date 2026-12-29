@@ -1,6 +1,5 @@
 import { s, type Page } from './types'
 
-const TT = (rows: string[]) => rows.map((r) => r.split(' ').map((x) => s(x.replaceAll('_', ''))))
 
 export const A7: Page[] = [
   // ───── বিষয় ২২
@@ -296,12 +295,5 @@ export const A7: Page[] = [
       { q: ['বর্তনীতে তার কেটে গেছে, কিন্তু বিন্দু নেই। এর মানে কী?', 'Two wires cross without a dot. What does it mean?'], o: [['তার দুটি যুক্ত', 'they are connected'], ['তার দুটি যুক্ত নয়', 'they are not connected'], ['আউটপুট 0', 'the output is 0'], ['গেট বাদ পড়েছে', 'a gate is missing']], a: 1, w: ['বিন্দু থাকলে তবেই সংযোগ।', 'Only a dot marks a connection.'] },
     ] },
     { t: 'p', x: ['দুই পৃষ্ঠায় ৮টির মধ্যে ৬টির কম ঠিক হলে ক্যানভাসের চ্যালেঞ্জগুলো করে নাও।', 'Fewer than 6 of 8 right? Work through the challenges on the canvas.'] },
-  ] },
-  { id: 'next', title: ['এরপর', 'What comes next'], open: true, blocks: [
-    { t: 'p', x: ['ক, খ ও গ অংশ শেষ। শেষ অংশে এই সব জ্ঞান দিয়ে সত্যিকারের ডিজিটাল ডিভাইস বানাবে: এনকোডার, ডিকোডার, ফ্লিপ-ফ্লপ, অ্যাডার, রেজিস্টার ও কাউন্টার।', 'Parts A, B and C are complete. The last part uses it all to build real digital devices: encoders, decoders, flip-flops, adders, registers and counters.'] },
-    { t: 'h', x: ['তার আগে একটি ধাঁধা', 'A puzzle before then'] },
-    { t: 'p', x: ['দুটি বিট যোগ করলে ফল হতে পারে 0, 1 অথবা দশমিকের 2। বাইনারিতে 2 লিখতে দুই অঙ্ক লাগে, 10। তাই আউটপুট দরকার দুটি: ডানের অঙ্ক $S$ আর হাতের অঙ্ক $C$। ভেবে দেখো, $S$ এর সারণি কোন গেটের, আর $C$ এর কোনটির?', 'Adding two bits gives 0, 1 or decimal 2. In binary, 2 needs two digits, 10. So we need two outputs: the right-hand digit $S$ and the carry $C$. Which gate has the table of $S$, and which has that of $C$?'] },
-    { t: 'tbl', mono: true, head: [s('A'), s('B'), s('C'), s('S')], rows: TT(['0 0 0 0', '0 1 0 1', '1 0 0 1', '1 1 1 0']) },
-    { t: 'qa', x: [{ q: ['উত্তর দেখো', 'See the answer'], a: ['$S$ এ ইনপুট আলাদা হলে 1, তাই XOR: $S = A⊕B$। $C$ এ দুটিই 1 হলে 1, তাই AND: $C = A.B$। এই দুই গেট মিলে তৈরি হয় হাফ অ্যাডার।', '$S$ is 1 when the inputs differ: XOR, $S = A⊕B$. $C$ is 1 when both are 1: AND, $C = A.B$. Together these two gates make a half adder.'] }] },
   ] },
 ]

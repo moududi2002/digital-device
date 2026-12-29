@@ -72,7 +72,10 @@ export function GateShape({ op }: { op: Op }) {
   )
 }
 
-export function Lamp({ x, y, on, label }: { x: number; y: number; on: boolean; label?: string }) {
+/** I_0 → I এর নিচে ছোট 0, ছবির লেখায় */
+export const Name = ({ n }: { n: string }) => { const [a, b] = n.split('_'); return b ? <>{a}<tspan fontSize=".72em" dy=".3em">{b}</tspan><tspan dy="-.22em">{'\u200b'}</tspan></> : <>{a}</> }
+
+export function Lamp({ x, y, on, label }: { x: number; y: number; on: boolean; label?: ReactNode }) {
   const rays = useMemo(() => Array.from({ length: 8 }, (_, i) => (i * Math.PI) / 4), [])
   return (
     <g transform={`translate(${x} ${y})`} className={on ? 'lamp on' : 'lamp'}>

@@ -334,7 +334,7 @@ svg .lab { font-size: 16px; font-weight: 600; }
 .ibox { fill: #eef4f1; stroke: var(--cloth); stroke-width: 2; } .ival { fill: #fff; stroke: var(--zero); stroke-width: 1.6; } .ival.v1 { fill: #ffd45c; stroke: var(--one); }
 .bn.on .ibox { stroke: #1c6fb5; stroke-width: 3; } .bn.on .gate path, .bn.on .gate circle, .bn.on .lamp circle { stroke: #1c6fb5; }
 .hit { fill: transparent; stroke: none; } .bw .hit { fill: none; stroke: transparent; stroke-width: 15; pointer-events: stroke; cursor: pointer; } .bw.on .wire-v, .bw.on .wire { stroke: #1c6fb5; }
-.wire.open { stroke-dasharray: 5 5; stroke: #9aa8a3; }
+.wire.nil { stroke-dasharray: 5 5; stroke: #9aa8a3; }
 .pin { cursor: crosshair; } .pin circle:last-child { fill: #fff; stroke: var(--cloth); stroke-width: 2.2; } .pin.used circle:last-child { fill: var(--cloth); r: 3; } .pin.on circle:last-child { fill: var(--one); r: 7; } .pin.call circle:last-child { fill: #ffe9a8; r: 6.5; }
 .draft { fill: none; stroke: #1c6fb5; stroke-width: 3; stroke-dasharray: 6 5; pointer-events: none; } .draft.ok { stroke: var(--ok); stroke-dasharray: none; }
 .tools { display: flex; flex-wrap: wrap; gap: .4em; } .tools button { min-height: 2.2em; padding: .1em .8em 0; border: 1.5px solid #a9b8b2; border-radius: .35em; background: #fff; font-weight: 550; } .tools button:disabled { opacity: .45; }
@@ -347,3 +347,17 @@ svg .lab { font-size: 16px; font-weight: 600; }
 .eqline { font-family: var(--text); font-size: 1.06em; } .eqline .eq, .uni .ans .eq { white-space: normal; }
 .uni .two .field { min-width: 0; }
 .uni .tools { align-items: center; }
+
+/* ── ধাপ ৬: এনকোডার, ডিকোডার, ফ্লিপ-ফ্লপ */
+.keys { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .35em; } .keys button { min-height: 2.3em; background: #fff; border: 1.5px solid #a9b8b2; border-radius: .35em; font-weight: 640; font-size: 1.02em; } .keys button[aria-pressed=true] { background: #ffd45c; border-color: var(--one); }
+.eq sub { font-size: .7em; line-height: 0; }
+.side2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: .6em; align-items: center; } .side2 > * { min-width: 0; } .side2.wide3 { grid-template-columns: 1.2fr 1fr; } .side2 .circuit { background: #fff; } .bus svg { width: 100% !important; }
+.dev .why, .ff .why { min-height: 2.9em; padding: 0; } .dev .eqline { display: flex; flex-wrap: wrap; gap: .1em 1.4em; } .check { display: flex; gap: .5em; align-items: center; font-size: .95em; color: var(--soft); min-height: 1.8em; } .check input { width: 1.15em; height: 1.15em; accent-color: var(--cloth); }
+.blk { fill: var(--cloth); } .blk-t { fill: #fff !important; text-anchor: middle; font-weight: 640; font-size: 17px; } .hot { fill: #ffd45c; } .bulb { fill: #fff; stroke: var(--ink); stroke-width: 2; } .bulb.on { fill: #ffd45c; stroke: var(--one); stroke-width: 4; }
+.obar { stroke: var(--ink); stroke-width: 1.8; fill: none; } .bub { fill: #fff; stroke: #9aa8a3; stroke-width: 2; } .bub.v0 { stroke: var(--zero); } .bub.v1 { fill: #ffd45c; stroke: var(--one); }
+.ffs { min-height: 1.5em; } .ffb { display: grid; grid-template-columns: 1fr 1.35fr; gap: .7em; align-items: start; } .ffb > * { min-width: 0; } .wavebox { background: #fff; padding: .2em .4em 0; min-height: 5em; } .wavebox .link { font-size: .92em; min-height: 1.6em; }
+.ff .toggles .btn { margin-left: auto; }
+.waves .edge { stroke: #c3cdc9; stroke-dasharray: 3 3; } .waves .wv { fill: none; stroke: var(--soft); stroke-width: 2.2; } .waves .wv.cp { stroke: var(--cloth); } .waves .wv.q { stroke: var(--one); stroke-width: 3; } .waves .wl { font-weight: 650; font-size: 15px; } .waves .wn { font-size: 13px; font-weight: 650; } .waves .wn0 { font-size: 14px; fill: var(--soft); }
+.ffsym { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6em; text-align: center; } .ffsym > div { background: #fff; padding: .4em .3em .2em; } .ln { fill: none; stroke: var(--cloth); stroke-width: 2.5; stroke-linejoin: round; }
+.pred > .tf-s { margin-bottom: 0; } .pred .nx { margin-left: auto; background: var(--cloth); color: #fff; border-color: var(--cloth); } .pred .why { padding: 0; }
+@media (max-width: 700px) { .side2, .side2.wide3, .ffb { grid-template-columns: 1fr; } .ffsym { grid-template-columns: 1fr 1fr; } .keys button { min-height: 2.6em; } .ff .toggles .btn { margin-left: 0; } .dev .circuit svg, .ff .circuit svg { min-width: 0; } .ff .circuit .lab, .chain .lab { font-size: 21px; } .chain .blk-t { font-size: 20px; } }

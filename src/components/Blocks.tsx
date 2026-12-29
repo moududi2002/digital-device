@@ -10,6 +10,8 @@ import { BarBreaker, DeMorgan, DualMaker, Proof, Simplifier, TheoremTry } from '
 import { EqToTable, Equiv, FillTable, GateWall, Mystery, Pattern, TableToEq } from '../widgets/Truth'
 import { Builder } from '../widgets/Builder'
 import { Cover, Equivalence, Forms, Multi, StepCircuit, SwapGate } from '../widgets/Convert'
+import { Chain, Decoder, Encoder } from '../widgets/Devices'
+import { FFSymbols, FlipFlop, Latch, Predict } from '../widgets/FlipFlops'
 import { UniGate, UniLab, UniNots } from '../widgets/Universal'
 import type { Uni } from '../lib/universal'
 import { PROOFS } from '../content/proofs'
@@ -19,6 +21,8 @@ const WIDGETS: Record<Exclude<Widget, UniWidget>, () => React.JSX.Element> = {
   volt: () => <VoltageMeter />, tf: () => <TrueFalse />, cmp: () => <Compare />, cv: () => <ConstVar />, combos: () => <Combos />,
   eval: () => <Evaluator />, puzzle: () => <Evaluator start="A.B + B.C + A.C" samples={[]} hint={false} />,
   th: () => <TheoremTry />, dual: () => <DualMaker />, dm: () => <DeMorgan />, bar: () => <BarBreaker />,
+  enc4: () => <Encoder w={2} />, enc8: () => <Encoder w={3} />, dec4: () => <Decoder w={2} />, dec8: () => <Decoder w={3} />, chain: () => <Chain />, latch: () => <Latch />, ffsym: () => <FFSymbols />, predict: () => <Predict />,
+  'ff-SR': () => <FlipFlop type="SR" />, 'ff-D': () => <FlipFlop type="D" />, 'ff-JK': () => <FlipFlop type="JK" />, 'ff-T': () => <FlipFlop type="T" />,
   cover: () => <Cover />, forms: () => <Forms />, builder: () => <Builder />, swap: () => <SwapGate />, equal: () => <Equivalence />, multi: () => <Multi />,
   stepb: () => <StepCircuit dir="build" list={["A'.B+C", "(A+B.C')'.B'", "A'.B.C+A.B'.C+A.B.C'"]} />, stept: () => <StepCircuit dir="trace" list={["(A'+B).C", "(A'.B+B'.C')'", "((A+B)'.(B+C)')'"]} />,
   nots: () => <UniNots />, t2e2: () => <TableToEq vars={2} />,

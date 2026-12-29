@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 import type { Env } from '../lib/logic'
-import { isConst, runNet, type Net } from '../lib/netlist'
+import { runNet, type Net } from '../lib/netlist'
 import { layout, SCALE } from '../lib/layout'
-import { GateShape, Lamp, Wire, useClock } from './parts'
+import { GateShape, Lamp, Name, Wire, useClock } from './parts'
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x))
 
@@ -25,8 +25,8 @@ export function Circuit({ net, env, run = 0, label, numbers, show }: { net: Net;
         })}
         {L.dots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r="3.4" className={at(d.level, 0, 0.7) > 0.4 ? `dot v${v[d.net]}` : 'dot'} />)}
         {L.gates.map((g) => <g key={g.id} transform={`translate(${g.x} ${g.y}) scale(${SCALE})`} className={dim(g.id) ? 'dim' : c < 1 && at(g.level, 0.6, 1) > 0 && at(g.level, 0.6, 1) < 1 ? 'busy' : ''}><GateShape op={op.get(g.id)!} />{numbers && <text x="30" y="41" className="gno">G{numbers[g.id]}</text>}</g>)}
-        {L.inputs.map((n) => <text key={n.id} x={n.x} y={n.y + 5} className="lab" textAnchor="middle">{isConst(n.id) ? n.id : n.id}</text>)}
-        {L.outs.map((o) => <g key={o.name} transform={`translate(${o.x + 16} ${o.y}) scale(.78)`}><Lamp x={0} y={0} on={!dim(o.from) && c >= 1 && v[o.from] === 1} label={c >= 1 && !dim(o.from) ? `${o.name}=${v[o.from]}` : o.name} /></g>)}
+        {L.inputs.map((n) => <text key={n.id} x={n.x} y={n.y + 5} className="lab" textAnchor="middle"><Name n={n.id} /></text>)}
+        {L.outs.map((o) => <g key={o.name} transform={`translate(${o.x + 16} ${o.y}) scale(.78)`}><Lamp x={0} y={0} on={!dim(o.from) && c >= 1 && v[o.from] === 1} label={<><Name n={o.name} />{c >= 1 && !dim(o.from) ? `=${v[o.from]}` : ''}</>} /></g>)}
       </svg>
     </div>
   )
