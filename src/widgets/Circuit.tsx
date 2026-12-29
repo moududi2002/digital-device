@@ -16,7 +16,7 @@ export function Circuit({ net, env, run = 0, label }: { net: Net; env: Env; run?
   const at = (l: number, a: number, b: number) => (c >= 1 ? 1 : clamp((c * L.levels - (l - 1) - a) / (b - a)))
   return (
     <div className="scrollx circuit">
-      <svg viewBox={`0 0 ${L.w} ${L.h}`} style={{ width: `min(100%, ${L.w * 1.5}px)`, minWidth: L.w * 0.7 }} role="img" aria-label={label ?? net.outs.map((o) => `${o.name} = ${v[o.from]}`).join(', ')}>
+      <svg viewBox={`0 0 ${L.w} ${L.h}`} style={{ width: `min(100%, ${L.w * 1.5}px)`, '--mw': `${L.w * 0.7}px` } as React.CSSProperties} role="img" aria-label={label ?? net.outs.map((o) => `${o.name} = ${v[o.from]}`).join(', ')}>
         {L.wires.map((w, i) => {
           const pass = w.pts.length === 2 && w.pts[0][1] === w.pts[1][1] && L.wires.some((x) => x !== w && x.net === w.net && x.level === w.level && x.pts.at(-1)![0] === w.pts[0][0])
           return <Wire key={i} d={w.d} v={v[w.net]} p={pass ? at(w.level, 0.7, 1) : at(w.level, 0, 0.7)} />

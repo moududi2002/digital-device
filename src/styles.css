@@ -307,3 +307,4 @@ svg .lab { font-size: 16px; font-weight: 600; }
   .lawtable .tbl { font-size: .84em; } .truth .tall { max-height: none; } .cell { min-height: 2.1em; width: 2.6em; } .tight .cell { min-height: 1.9em; }
   .tt.tight td, .tt.tight th { padding: .22em .2em; }
 }
+@media (max-width: 700px) { .circuit svg { min-width: var(--mw); } }
