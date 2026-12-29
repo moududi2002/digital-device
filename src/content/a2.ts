@@ -163,10 +163,4 @@ export const A2: Page[] = [
     ] },
     { t: 'p', x: ['দুই পৃষ্ঠায় ৮টির মধ্যে ৬টির কম ঠিক হলে সূত্রপত্রটি আরেকবার দেখে নাও।', 'If you got fewer than 6 of the 8 right across both pages, go through the formula sheet once more.'] },
   ] },
-  { id: 'next', title: ['এরপর', 'What comes next'], open: true, blocks: [
-    { t: 'p', x: ['বিষয় ১ থেকে ৪ শেষ। পরের অংশে থাকবে বিষয় ৫ থেকে ১০: উপপাদ্য, সরলীকরণ, দ্বৈত নীতি ও ডি-মরগ্যানের সূত্র।', 'Topics 1 to 4 are done. The next part covers topics 5 to 10: theorems, simplification, duality and De Morgan\'s theorems.'] },
-    { t: 'h', x: ['তার আগে একটি ধাঁধা', 'A puzzle before then'] },
-    { t: 'p', x: ["$A + A'.B$ আর $A + B$ কি সব সময় সমান? নিচে দুটি রাশির মান আলাদা করে বের করে মিলিয়ে দেখো।", "Are $A + A'.B$ and $A + B$ always equal? Work out each one below and compare."] },
-    { t: 'w', w: 'puzzle', cap: ['চারটি বিন্যাসেই মিলিয়ে দেখো', 'Compare them for all four combinations'] },
-  ] },
 ]

@@ -6,6 +6,8 @@ import { Book, type BookApi } from './components/Book'
 import { TocPart } from './components/PageView'
 import { GatePicker, SwitchPicker } from './widgets/GateSim'
 import { Combos, Compare, Evaluator, VoltageMeter } from './widgets/Basics'
+import { DeMorgan, DualMaker, Proof, Simplifier } from './widgets/Laws'
+import { PROOFS } from './content/proofs'
 
 const store = { get: (k: string) => { try { return localStorage.getItem(k) } catch { return null } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* ব্যক্তিগত মোড */ } } }
 const clampPage = (n: number) => (Number.isFinite(n) ? Math.min(PAGES.length - 1, Math.max(0, Math.round(n))) : 0)
@@ -115,8 +117,12 @@ function Lab({ t }: { t: (bn: string, en: string) => string }) {
   const topic = (n: number) => <a href={`#/p/${pageOfTopic(n)}`}>{t('এই বিষয়টি বইয়ে পড়ো', 'Read this topic in the book')}</a>
   const items: [string, string, number, ReactNode][] = [
     [t('লজিক অপারেশন', 'Logic operations'), t('ইনপুট বদলাও, সংকেতের পথ আর সারণির সারি মিলিয়ে দেখো।', 'Change the inputs and follow the signal and the table row.'), 4, <GatePicker key="g" ops={['AND', 'OR', 'NOT']} />],
+    [t('ধাপে ধাপে সরলীকরণ', 'Step-by-step simplifier'), t('একটি রাশি লেখো। প্রতি ধাপে কোন সূত্র লাগল এবং কেন, তা দেখাবে।', 'Type an expression. Each step shows which law was used and why.'), 6, <Simplifier key="si" />],
     [t('রাশির মান নির্ণয়', 'Expression evaluator'), t('যেকোনো বুলিয়ান রাশি লিখে ধাপে ধাপে মান বের করো।', 'Type any Boolean expression and work out its value step by step.'), 2, <Evaluator key="e" />],
     [t('সুইচের বর্তনী', 'Switch circuits'), t('ছবির সুইচ বা নিচের টগল চাপো।', 'Press a switch in the drawing or a toggle below it.'), 4, <SwitchPicker key="s" />],
+    [t('ডি-মরগ্যানের সূত্র', "De Morgan's theorems"), t('একই ইনপুটে দুটি বর্তনীর আউটপুট মেলাও।', 'Compare two circuits with the same inputs.'), 8, <DeMorgan key="dm" />],
+    [t('সারণি দিয়ে প্রমাণ', 'Proof by truth table'), t('একটি সূত্র বেছে নিয়ে কলামগুলো একে একে পূরণ করো।', 'Choose a theorem and fill in the columns one by one.'), 9, <Proof key="pf" items={[...PROOFS.d2, ...PROOFS.a, ...PROOFS.d3]} />],
+    [t('দ্বৈত রূপ', 'Dual maker'), t('সমীকরণ লেখো, তার দ্বৈত রূপ দেখো।', 'Type an equation and see its dual.'), 7, <DualMaker key="du" />],
     [t('চলকের বিন্যাস', 'Variable combinations'), t('চলক বাড়ালে অবস্থা কীভাবে দ্বিগুণ হয় দেখো।', 'See how each new variable doubles the states.'), 3, <Combos key="c" />],
     [t('দুই বীজগণিতের তুলনা', 'Two algebras compared'), t('কোন মানে ফল আলাদা হয় খুঁজে বের করো।', 'Find where the results differ.'), 1, <Compare key="m" />],
     [t('ভোল্টেজ থেকে বিট', 'From voltage to bit'), t('কোন ভোল্টেজ 0 আর কোনটি 1, স্লাইডারে দেখো।', 'Use the slider to see which voltages mean 0 and which mean 1.'), 1, <VoltageMeter key="v" />],

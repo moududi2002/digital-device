@@ -106,7 +106,7 @@ export function Combos() {
   )
 }
 
-const ERR: Record<string, Tx> = {
+export const ERR: Record<string, Tx> = {
   empty: ['একটি রাশি লেখো, যেমন A.B + C', 'Type an expression, for example A.B + C'],
   end: ['রাশিটি অসম্পূর্ণ। শেষ চিহ্নের পরে একটি চলক বা মান লেখো।', 'The expression is unfinished. Add a variable or value after the last sign.'],
   bracket: ['একটি বন্ধনী খোলা আছে, ")" দিয়ে বন্ধ করো।', 'A bracket is still open. Close it with ")".'],
@@ -116,7 +116,7 @@ const ERR: Record<string, Tx> = {
 const NAMES: Record<string, Tx> = { NOT: ['পূরক', 'complement'], AND: ['বুলিয়ান গুণ', 'Boolean multiplication'], OR: ['বুলিয়ান যোগ', 'Boolean addition'], XOR: ['XOR', 'XOR'] }
 
 /** রাশি লিখে মান বসিয়ে ধাপে ধাপে হিসাব */
-export function Evaluator({ start = "A.B + C'", samples = ["A.B + C'", "(A+B).C", "A'.B + A.B'", "(A.B)' + 0"] }: { start?: string; samples?: string[] }) {
+export function Evaluator({ start = "A.B + C'", samples = ["A.B + C'", "(A+B).C", "A'.B + A.B'", "(A.B)' + 0"], hint = true }: { start?: string; samples?: string[]; hint?: boolean }) {
   const t = useT(), lang = useLang()
   const [src, setSrc] = useState(start)
   const [env, setEnv] = useState<Env>({ A: 1, B: 0, C: 1 })
@@ -132,8 +132,8 @@ export function Evaluator({ start = "A.B + C'", samples = ["A.B + C'", "(A+B).C"
   return (
     <div className="evalr">
       <label className="field"><span>Y =</span><input value={src} onChange={(e) => setSrc(e.target.value)} maxLength={48} spellCheck={false} autoCapitalize="characters" autoComplete="off" aria-label={t('বুলিয়ান রাশি', 'Boolean expression')} aria-invalid={'err' in res} /></label>
-      <p className="hint">{t("+ মানে OR, . মানে AND, A' মানে A এর পূরক।", "+ is OR, . is AND, A' is the complement of A.")}</p>
-      <div className="samples">{samples.map((s) => <button type="button" key={s} onClick={() => setSrc(s)}><Expr node={parse(s)} /></button>)}</div>
+      {hint && <p className="hint">{t("+ মানে OR, . মানে AND, A' মানে A এর পূরক।", "+ is OR, . is AND, A' is the complement of A.")}</p>}
+      {samples.length > 0 && <div className="samples">{samples.map((s) => <button type="button" key={s} onClick={() => setSrc(s)}><Expr node={parse(s)} /></button>)}</div>}
       {'err' in res ? <p className="why err" role="alert">{res.err}</p> : <>
         {vars.length > 0 && <div className="toggles row">{vars.map((v) => <Toggle key={v} label={v} value={env[v] ?? 0} onChange={(x) => setEnv({ ...env, [v]: x })} />)}</div>}
         <ol className="steps-l">

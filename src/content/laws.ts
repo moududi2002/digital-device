@@ -1,0 +1,22 @@
+import type { Tx } from '../lib/i18n'
+import type { LawId } from '../lib/simplify'
+
+/** প্রতিটি সূত্রের নাম, রূপ ও প্রয়োগের কারণ। রূপগুলো টেস্টে যাচাই হয় */
+export const LAWS: Record<LawId, { name: Tx; form: string[]; why: Tx }> = {
+  ident: { name: ['পরিচিতি সূত্র (Identity)', 'Identity law'], form: ['X+0 = X', 'X.1 = X'], why: ['যোগে 0 আর গুণে 1 কিছুই বদলায় না, তাই বাদ দেওয়া যায়।', 'Adding 0 or multiplying by 1 changes nothing, so it can be dropped.'] },
+  null: { name: ['কর্তৃত্ব সূত্র (Null)', 'Null law'], form: ['X+1 = 1', 'X.0 = 0'], why: ['যোগে একটি 1 থাকলেই ফল 1, গুণে একটি 0 থাকলেই ফল 0। বাকি পদের মান যা-ই হোক।', 'One 1 in a sum makes it 1, and one 0 in a product makes it 0, whatever the rest is.'] },
+  idem: { name: ['অপরিবর্তনীয় সূত্র (Idempotent)', 'Idempotent law'], form: ['X+X = X', 'X.X = X'], why: ['একই পদ দুবার আছে। একবার রাখলেই যথেষ্ট।', 'The same term appears twice. Keeping one is enough.'] },
+  compl: { name: ['পূরক সূত্র (Complement)', 'Complement law'], form: ["X+X' = 1", "X.X' = 0"], why: ['একটি পদ আর তার পূরকের ঠিক একটি সব সময় 1। তাই যোগফল 1, গুণফল 0।', 'Exactly one of a term and its complement is 1. So the sum is 1 and the product is 0.'] },
+  not01: { name: ['পূরক সূত্র (Complement)', 'Complement law'], form: ["0' = 1", "1' = 0"], why: ['ধ্রুবকের পূরক সরাসরি বসানো হলো।', 'The complement of a constant is written directly.'] },
+  invol: { name: ['দ্বৈত পরিপূরক সূত্র (Involution)', 'Involution law'], form: ["(X')' = X"], why: ['দুবার উল্টালে আগের মান ফিরে আসে, তাই দুটি দাগ কেটে যায়।', 'Reversing twice restores the value, so the two bars cancel.'] },
+  comm: { name: ['বিনিময় সূত্র (Commutative)', 'Commutative law'], form: ['X+Y = Y+X', 'X.Y = Y.X'], why: ['পদের স্থান বদলালে ফল বদলায় না। মেলানোর জন্য পদ দুটি পাশাপাশি আনা হলো।', 'Order does not matter, so the two matching terms are brought side by side.'] },
+  assoc: { name: ['অনুষঙ্গ সূত্র (Associative)', 'Associative law'], form: ['X+(Y+Z) = (X+Y)+Z', 'X.(Y.Z) = (X.Y).Z'], why: ['একই অপারেশনের ভেতরে বন্ধনী ফল বদলায় না, তাই বন্ধনী তুলে দেওয়া হলো।', 'Brackets inside the same operation do not affect the result, so they are removed.'] },
+  factor: { name: ['বিভাজন সূত্র (Distributive)', 'Distributive law'], form: ['X.Y+X.Z = X.(Y+Z)'], why: ['দুই পদে সাধারণ অংশ আছে। সেটি বাইরে নিলে ভেতরে একটি পদ ও তার পূরকের যোগ থাকে, যা পরের ধাপে 1 হবে।', 'Both terms share a part. Taking it out leaves a term plus its complement inside, which becomes 1 next.'] },
+  expand: { name: ['বিভাজন সূত্র (Distributive)', 'Distributive law'], form: ['X.(Y+Z) = X.Y+X.Z'], why: ['বন্ধনী খুলে গুণ করা হলো, যাতে ভেতরের পদগুলো অন্য পদের সঙ্গে মেলানো যায়।', 'The bracket is multiplied out so that the inner terms can be matched with others.'] },
+  dist2: { name: ['বিভাজন সূত্র, দ্বিতীয় রূপ (Distributive)', 'Distributive law (second form)'], form: ['(X+Y).(X+Z) = X+Y.Z'], why: ['দুই বন্ধনীতেই একই পদ আছে। সেটি একবার রেখে বাকি অংশ দুটি গুণ করা হলো।', 'Both brackets share a term. Keep it once and multiply what is left.'] },
+  absorb: { name: ['সহায়ক সূত্র (Absorption)', 'Absorption law'], form: ['X+X.Y = X', 'X.(X+Y) = X'], why: ['§X+X.Y = X.(1+Y)§, আর §X.(1+Y) = X§। বড় পদটি ছোট পদের ভেতরেই আছে, তাই মিলিয়ে যায়।', '§X+X.Y = X.(1+Y)§ and §X.(1+Y) = X§. The longer term is already contained in the shorter one, so it disappears.'] },
+  absorb2: { name: ['সহায়ক সূত্র, দ্বিতীয় রূপ (Absorption)', 'Absorption law (second form)'], form: ["X+X'.Y = X+Y", "X.(X'+Y) = X.Y"], why: ["§X+X'.Y = (X+X').(X+Y)§, আর §X+X' = 1§। তাই দ্বিতীয় পদ থেকে পূরক অংশটি বাদ যায়।", "§X+X'.Y = (X+X').(X+Y)§ and §X+X' = 1§. So the complemented part drops out of the second term."] },
+  demorgan: { name: ['ডি-মরগ্যানের সূত্র (De Morgan)', "De Morgan's theorem"], form: ["(X+Y)' = X'.Y'", "(X.Y)' = X'+Y'"], why: ['পুরো রাশির উপরের দাগ ভেঙে প্রতিটি পদে বসানো হলো, আর মাঝের চিহ্ন বদলে গেল।', 'The long bar is broken over each term, and the sign between them changes.'] },
+  xor: { name: ['XOR এর সংজ্ঞা', 'Definition of XOR'], form: ["X⊕Y = X'.Y+X.Y'"], why: ['সূত্রগুলো AND, OR ও NOT এর জন্য, তাই আগে XOR ভেঙে নেওয়া হলো।', 'The laws are for AND, OR and NOT, so XOR is rewritten first.'] },
+  addvar: { name: ['পরিচিতি ও পূরক সূত্র', 'Identity and complement laws'], form: ["X = X.(Y+Y')"], why: ["§Y+Y' = 1§ দিয়ে গুণ করলে মান বদলায় না। এভাবে পদটিকে দুই ভাগ করলে অন্য পদ দুটি তাকে শুষে নিতে পারে।", "Multiplying by §Y+Y' = 1§ changes nothing. Splitting the term this way lets two other terms absorb it."] },
+}

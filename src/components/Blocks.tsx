@@ -5,10 +5,15 @@ import { Eq, Fmt } from './Fmt'
 import { Figure } from '../widgets/parts'
 import { GateSim, SwitchLamp } from '../widgets/GateSim'
 import { Combos, Compare, ConstVar, Evaluator, TrueFalse, VoltageMeter } from '../widgets/Basics'
+import { BarBreaker, DeMorgan, DualMaker, Proof, Simplifier, TheoremTry } from '../widgets/Laws'
+import { PROOFS } from '../content/proofs'
 
 const WIDGETS: Record<Widget, () => React.JSX.Element> = {
   volt: () => <VoltageMeter />, tf: () => <TrueFalse />, cmp: () => <Compare />, cv: () => <ConstVar />, combos: () => <Combos />,
-  eval: () => <Evaluator />, puzzle: () => <Evaluator start="A + A'.B" samples={["A + A'.B", 'A + B']} />,
+  eval: () => <Evaluator />, puzzle: () => <Evaluator start="A.B + B.C + A.C" samples={[]} hint={false} />,
+  th: () => <TheoremTry />, dual: () => <DualMaker />, dm: () => <DeMorgan />, bar: () => <BarBreaker />,
+  'pf-a': () => <Proof items={PROOFS.a} />, 'pf-d2': () => <Proof items={PROOFS.d2} />, 'pf-d3': () => <Proof items={PROOFS.d3} />,
+  simp: () => <Simplifier />, simp2: () => <Simplifier samples={["(A+B+C')'.B'.C", "A.B.C' + A.B'.C' + A.B", "A.B + A'.C + B.C"]} />,
   'sw-AND': () => <SwitchLamp op="AND" />, 'sw-OR': () => <SwitchLamp op="OR" />, 'sw-NOT': () => <SwitchLamp op="NOT" />,
   'gate-AND': () => <GateSim op="AND" />, 'gate-OR': () => <GateSim op="OR" />, 'gate-NOT': () => <GateSim op="NOT" />,
 }
@@ -49,6 +54,7 @@ export function BlockView({ b }: { b: Block }) {
     case 'ul': return <ul>{b.x.map((x, i) => <li key={i}><Fmt s={t(x)} /></li>)}</ul>
     case 'ol': return <ol>{b.x.map((x, i) => <li key={i}><Fmt s={t(x)} /></li>)}</ol>
     case 'eq': return <div className="eqs">{b.x.map((x, i) => <div key={i}><Eq src={x} /></div>)}</div>
+    case 'prf': return <div className="prf">{b.x.map(([e, r], i) => <div key={i}><span className="lhs">{i > 0 && '='}</span><Eq src={e} />{r && <em>{<Fmt s={t(r)} />}</em>}</div>)}</div>
     case 'tbl': return (
       <table className={b.mono ? 'tbl mono' : 'tbl'}>
         <thead><tr>{b.head.map((h, i) => <th key={i}><Fmt s={t(h)} /></th>)}</tr></thead>

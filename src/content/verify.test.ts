@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { combinations, equivalent, evalSteps, evaluate, gate, parse, substitute, toEnv, toText, variables, type Bit, type Op } from '../lib/logic'
 import { PAGES } from './book'
 import { TOPICS } from './toc'
+import { LAWS } from './laws'
+import { PROOFS } from './proofs'
+import { BREAKS } from '../widgets/Laws'
 
 // ইঞ্জিন থেকে স্বাধীনভাবে হাতে লেখা সত্যক সারণি: ইনপুট ক্রম 00, 01, 10, 11
 const TABLE: Record<Op, string> = { AND: '0001', OR: '0111', NAND: '1110', NOR: '1000', XOR: '0110', XNOR: '1001', NOT: '1100' }
@@ -36,6 +39,7 @@ describe('বইয়ের বিষয়বস্তু', () => {
     else if (v && typeof v === 'object') Object.values(v).forEach((x) => walk(x, id))
   }
   PAGES.forEach((p) => walk(p.blocks, p.id))
+  walk(Object.values(LAWS).map((l) => l.why), 'laws')
 
   it('every formula marked as an identity is true, and so is every constant equation', () => {
     let n = 0
@@ -46,6 +50,25 @@ describe('বইয়ের বিষয়বস্তু', () => {
       if (sides.length > 1 && (m[0] === '§' || constant)) for (let i = 1; i < sides.length; i++) { expect(equivalent(sides[0]!, sides[i]!), `${id}: ${m}`).toBe(true); n++ }
     }
     expect(n).toBeGreaterThan(60)
+  })
+  it('worked solutions, laws, table proofs and De Morgan steps keep the value', () => {
+    const chain = (xs: string[], id: string) => xs.slice(1).forEach((x, i) => expect(equivalent(parse(xs[i]), parse(x)), `${id}: ${xs[i]} → ${x}`).toBe(true))
+    for (const p of PAGES) for (const b of p.blocks ?? []) if (b.t === 'prf') chain(b.x.map(([e]) => e), p.id)
+    for (const [id, l] of Object.entries(LAWS)) l.form.forEach((f) => chain(f.split('='), id))
+    for (const x of Object.values(PROOFS).flat()) chain([x.l, x.r], 'proof')
+    for (const b of BREAKS.flat()) chain([b.from, b.to], 'bar')
+  })
+  it('in "which equals / simplify" questions only the marked option is equivalent', () => {
+    let n = 0
+    for (const p of PAGES) for (const b of p.blocks ?? []) if (b.t === 'mcq') for (const q of b.x) {
+      const e = [...q.q[1].matchAll(/\$(.+?)\$/g)].map((m) => m[1])
+      const opts = q.o.map((o) => /^\$?([^$=]+)\$?$/.exec(o[1])?.[1])
+      if (e.length !== 1 || !/simplify|equals/.test(q.q[1])) continue
+      const src = parse(e[0].replace(/^F = /, ''))
+      opts.forEach((o, i) => { let x; try { x = parse(o!) } catch { return } expect(equivalent(src, x), `${p.id}: ${q.q[1]} option ${o}`).toBe(i === q.a) })
+      n++
+    }
+    expect(n).toBeGreaterThan(9)
   })
   it('markers are balanced', () => { for (const [id, x] of strings) for (const c of ['$', '§']) expect(x.split(c).length % 2, `${id}: ${x}`).toBe(1) })
   it('quizzes have four options and a valid answer; ids are unique; page count is even', () => {

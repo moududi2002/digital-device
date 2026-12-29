@@ -82,7 +82,10 @@ input { font: inherit; }
 .eq i { font-style: normal; }
 .eq .op { margin: 0 .24em; }
 .eq .dot { margin: 0 .1em; font-weight: 700; }
-.bar { display: inline-block; border-top: .075em solid currentColor; line-height: 1.02; padding-top: .05em; margin: 0 .05em; }
+.sign { display: inline-grid; place-items: center; min-width: 1.35em; height: 1.35em; line-height: 1; font-weight: 700; background: #dfe9e4; border-radius: .25em; vertical-align: -.2em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bar { position: relative; display: inline-block; border-top: .075em solid currentColor; line-height: 1.02; padding-top: .05em; margin: 0 .05em; }
+.tbl .eq .side { white-space: nowrap; }
 .eqs { padding: .1em 1.6em; }
 .tbl, .tt { border-collapse: collapse; width: 100%; font-size: .93em; line-height: 1.42; }
 .tbl th, .tt th { font: 620 .95em/1.35 var(--ui); text-align: left; border-bottom: 1.5px solid var(--ink); color: var(--cloth); }
@@ -238,3 +241,33 @@ svg .lab { font-size: 16px; font-weight: 600; }
   .lab:is(main) { padding: 4px 12px 40px; } .lab-g { columns: 1; } .lab-g section { padding: 16px 14px; } .lab > h1 { font-size: 27px; margin: 6px 4px 12px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ── ধাপ ২: সূত্র ও সরলীকরণ */
+.btn { background: var(--cloth); color: #fff; font-weight: 580; border-radius: .35em; min-height: 2.35em; padding: .15em 1em .05em; }
+.btn:hover { background: var(--cloth2); }
+.btn .eq { font-size: 1.05em; }
+.pick button[aria-pressed=true] { background: var(--cloth); border-color: var(--cloth); color: #fff; }
+.law-steps { list-style: none !important; padding: 0 !important; background: #fff; }
+.law-steps li { padding: .45em .8em .4em; margin: 0 !important; }
+.law-steps li + li { border-top: 1px solid var(--line); }
+.law-steps .now { display: flex; gap: .5em; align-items: baseline; font-size: 1.14em; }
+.law-steps .lhs, .prf .lhs { font-family: var(--text); flex: none; }
+.law-steps .lhs { min-width: 1.6em; text-align: right; }
+.law-steps .law { display: flex; flex-wrap: wrap; gap: .1em .7em; align-items: baseline; padding-left: 2.35em; } .law-steps .law > b { color: var(--one-ink); }
+.law-steps .chg > i { font-style: normal; margin: 0 .4em; color: var(--soft); }
+.law-steps p { color: var(--soft); font-size: .94em; padding-left: 2.5em; }
+.law-steps .eq { white-space: normal; }
+.done > * + * { margin-top: .35em; } .done .ans { padding: .2em 0; }
+.prf { padding: .1em 0 .1em .6em; } .prf > div { display: grid; grid-template-columns: 1.2em auto 1fr; gap: .4em; align-items: baseline; padding: .1em 0; } .prf em { font: 450 .86em/1.35 var(--ui); color: var(--soft); text-align: right; }
+.scrollx { overflow-x: auto; }
+.proof > * + * { margin-top: .5em; } .proof .side { background: var(--tint); } .proof .tt tbody tr { cursor: default; } .proof td { height: 1.95em; } .proof td.eq-ok { background: #dff1e4; font-weight: 640; }
+.proof .why { min-height: 0; padding: 0; }
+.dual { display: grid; grid-template-columns: 1fr auto; gap: .5em; align-items: center; } .dual > div { background: #fff; padding: .4em .8em; } .dual > div > span { display: block; font-size: .9em; color: var(--soft); } .dual b { font-size: 1.2em; font-weight: 400; } .dual .d2 { grid-column: 1/-1; background: #ffe9a8; }
+.dm > * + * { margin-top: .5em; } .dm-g { display: grid; grid-template-columns: 1fr 1fr; gap: .8em; } .dm-g > div { background: #fff; padding: .3em .5em; text-align: center; } .dm-g p { font-size: 1.2em; padding-bottom: .2em; } .dm .why { min-height: 1.8em; }
+.th-g .eq { font-size: 1.03em; }
+@media (max-width: 700px) {
+  .dm-g { grid-template-columns: 1fr; } .dual { grid-template-columns: 1fr; }
+  .law-steps li { padding: .5em .6em; } .law-steps .law, .law-steps p { padding-left: 0; }
+  .prf > div { grid-template-columns: 1em 1fr; } .prf em { grid-column: 2; text-align: left; }
+  .proof .tt th, .proof .tt td { padding: .35em .15em; } .proof .eq { font-size: .92em; } .proof th .eq { white-space: nowrap; }
+}
