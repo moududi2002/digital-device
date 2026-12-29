@@ -271,3 +271,7 @@ svg .lab { font-size: 16px; font-weight: 600; }
   .prf > div { grid-template-columns: 1em 1fr; } .prf em { grid-column: 2; text-align: left; }
   .proof .tt th, .proof .tt td { padding: .35em .15em; } .proof .eq { font-size: .92em; } .proof th .eq { white-space: nowrap; }
 }
+@media (max-width: 700px) {
+  .tbl { font-size: .86em; } .tbl th, .tbl td { padding: .35em .22em; }
+  .tbl .eq .op { margin: 0 .14em; } .tbl .eq .dot { margin: 0 .04em; }
+}
