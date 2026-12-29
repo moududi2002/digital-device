@@ -10,6 +10,7 @@ import { DeMorgan, DualMaker, Proof, Simplifier } from './widgets/Laws'
 import { Equiv, GateWall, Mystery, TruthLab } from './widgets/Truth'
 import { Builder } from './widgets/Builder'
 import { Equivalence, Forms, SwapGate } from './widgets/Convert'
+import { AdderLab, ColumnAdd, Parallel, Race, SerialAdder, TwoHalf } from './widgets/Adders'
 import { Chain, CoderLab } from './widgets/Devices'
 import { FFLab, Latch, Predict } from './widgets/FlipFlops'
 import { UniLab } from './widgets/Universal'
@@ -123,6 +124,12 @@ function Lab({ t }: { t: (bn: string, en: string) => string }) {
   const topic = (n: number) => <a href={`#/p/${pageOfTopic(n)}`}>{t('এই বিষয়টি বইয়ে পড়ো', 'Read this topic in the book')}</a>
   const items: [string, string, number, ReactNode][] = [
     [t('বর্তনী বানানোর ক্যানভাস', 'Circuit builder'), t('তালিকা থেকে গেট টেনে বসাও, পিন থেকে পিনে তার দাও। সমীকরণ নিজে থেকেই দেখাবে।', 'Drag gates from the list and connect pin to pin. The equation appears by itself.'), 25, <Builder key="bd" save="board-lab" />],
+    [t('হাফ ও ফুল অ্যাডার', 'Half and full adder'), t('সাধারণ গেট, শুধু NAND বা শুধু NOR দিয়ে একই যোগ।', 'The same addition with ordinary gates, NAND only or NOR only.'), 34, <AdderLab key="ad" />],
+    [t('দুই হাফ অ্যাডারে ফুল অ্যাডার', 'Full adder from two half adders'), t('প্রথমটির ফল দ্বিতীয়টিতে যায়, OR গেট শেষ ক্যারি বানায়।', 'The first feeds the second, and an OR gate makes the final carry.'), 36, <TwoHalf key="th2" />],
+    [t('সিরিয়াল অ্যাডার', 'Serial adder'), t('প্রতি পালসে এক বিট করে যোগ।', 'One bit is added on each pulse.'), 41, <SerialAdder key="se" />],
+    [t('প্যারালাল অ্যাডার', 'Parallel adder'), t('চার বিট একসঙ্গে, ক্যারি ডান থেকে বামে।', 'Four bits at once, with the carry moving right to left.'), 42, <Parallel key="pa" />],
+    [t('সিরিয়াল বনাম প্যারালাল', 'Serial versus parallel'), t('একই যোগে কার কত পালস লাগে।', 'How many pulses each needs for the same sum.'), 43, <Race key="ra" />],
+    [t('ঘর ধরে যোগ', 'Column addition'), t('খাতায় যেভাবে বাইনারি যোগ করো।', 'Binary addition as you do it on paper.'), 33, <ColumnAdd key="ca" />],
     [t('ফ্লিপ-ফ্লপ', 'Flip-flops'), t('ইনপুট বসাও, ক্লক পালস দাও, Q কখন বদলায় দেখো।', 'Set the inputs, send a clock pulse and watch when Q changes.'), 32, <FFLab key="ff" />],
     [t('এনকোডার ও ডিকোডার', 'Encoder and decoder'), t('একটি লাইন থেকে কোড, আবার কোড থেকে লাইন।', 'From a line to a code, and from a code back to a line.'), 29, <CoderLab key="cd" />],
     [t('কী থেকে বাতি', 'From key to lamp'), t('এনকোডার ও ডিকোডার একসঙ্গে: আট লাইনের খবর যায় তিন তারে।', 'Encoder and decoder together: three wires carry the news of eight lines.'), 30, <Chain key="ch" />],

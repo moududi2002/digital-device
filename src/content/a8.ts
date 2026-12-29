@@ -250,11 +250,4 @@ export const A8: Page[] = [
     ] },
     { t: 'p', x: ['দুই পৃষ্ঠায় ৮টির মধ্যে ৬টির কম ঠিক হলে পরীক্ষাগারের "Q কত হবে?" অংশটি আরেকবার করো।', 'Fewer than 6 of 8 right? Go back to "What will Q be?" in the laboratory.'] },
   ] },
-  { id: 'next', title: ['এরপর', 'What comes next'], open: true, blocks: [
-    { t: 'p', x: ['এনকোডার, ডিকোডার ও ফ্লিপ-ফ্লপ শেষ। এরপর কম্পিউটারের হিসাবের মূল যন্ত্র: অ্যাডার। রেজিস্টার ও কাউন্টার আসবে তার পরে, তখন ফ্লিপ-ফ্লপ আবার কাজে লাগবে।', 'Encoder, decoder and flip-flop are done. Next comes the heart of a computer\'s arithmetic: the adder. Registers and counters follow, and the flip-flop will be needed again there.'] },
-    { t: 'h', x: ['তার আগে একটি ধাঁধা', 'A puzzle before then'] },
-    { t: 'p', x: ['দুটি বিট যোগ করলে ফল হতে পারে 0, 1 অথবা দশমিকের 2। বাইনারিতে 2 লিখতে দুই অঙ্ক লাগে, 10। তাই আউটপুট দরকার দুটি: ডানের অঙ্ক $S$ আর হাতের অঙ্ক $C$। ভেবে দেখো, $S$ এর সারণি কোন গেটের, আর $C$ এর কোনটির?', 'Adding two bits gives 0, 1 or decimal 2. In binary, 2 needs two digits, 10. So we need two outputs: the right-hand digit $S$ and the carry $C$. Which gate has the table of $S$, and which has that of $C$?'] },
-    { t: 'tbl', mono: true, head: [s('A'), s('B'), s('C'), s('S')], rows: T(['0 0 0 0', '0 1 0 1', '1 0 0 1', '1 1 1 0']) },
-    { t: 'qa', x: [{ q: ['উত্তর দেখো', 'See the answer'], a: ['$S$ এ ইনপুট আলাদা হলে 1, তাই XOR: $S = A⊕B$। $C$ এ দুটিই 1 হলে 1, তাই AND: $C = A.B$। এই দুই গেট মিলে তৈরি হয় হাফ অ্যাডার।', '$S$ is 1 when the inputs differ: XOR, $S = A⊕B$. $C$ is 1 when both are 1: AND, $C = A.B$. Together these two gates make a half adder.'] }] },
-  ] },
 ]
