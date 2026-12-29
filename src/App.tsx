@@ -1,0 +1,125 @@
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { PAGES, pageOfTopic } from './content/book'
+import { PARTS } from './content/toc'
+import { LangCtx, num, type Lang } from './lib/i18n'
+import { Book, type BookApi } from './components/Book'
+import { TocPart } from './components/PageView'
+import { GatePicker, SwitchPicker } from './widgets/GateSim'
+import { Combos, Compare, Evaluator, VoltageMeter } from './widgets/Basics'
+
+const store = { get: (k: string) => { try { return localStorage.getItem(k) } catch { return null } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* ব্যক্তিগত মোড */ } } }
+const clampPage = (n: number) => (Number.isFinite(n) ? Math.min(PAGES.length - 1, Math.max(0, Math.round(n))) : 0)
+const fromHash = () => { const m = /^#\/p\/(\d+)$/.exec(location.hash); return m ? clampPage(+m[1]) : null }
+
+const Icon = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" aria-hidden><path d={d} /></svg>
+
+function useStage() {
+  const get = () => ({ w: innerWidth, h: innerHeight })
+  const [s, set] = useState(get)
+  useEffect(() => { const f = () => set(get()); addEventListener('resize', f); return () => removeEventListener('resize', f) }, [])
+  return s
+}
+
+export function App() {
+  const [lang, setLang] = useState<Lang>(() => (store.get('lang') === 'en' ? 'en' : 'bn'))
+  const [page, setPage] = useState(() => fromHash() ?? clampPage(+(store.get('page') ?? 0)))
+  const [mode, setMode] = useState<'read' | 'lab'>(() => (location.hash === '#/lab' ? 'lab' : 'read'))
+  const [toc, setToc] = useState(false)
+  const [focus, setFocus] = useState(false)
+  const book = useRef<BookApi>(null)
+  const t = (bn: string, en: string) => (lang === 'bn' ? bn : en)
+  const { w, h } = useStage()
+
+  useEffect(() => { store.set('lang', lang); document.documentElement.lang = lang; document.title = lang === 'bn' ? 'ডিজিটাল ডিভাইস | HSC ICT তৃতীয় অধ্যায় (দ্বিতীয় অংশ)' : 'Digital Devices | HSC ICT Chapter 3 (Part 2)' }, [lang])
+  useEffect(() => { store.set('page', String(page)); history.replaceState(null, '', mode === 'lab' ? '#/lab' : `#/p/${page}`) }, [page, mode])
+  useEffect(() => { const f = () => { if (location.hash === '#/lab') return setMode('lab'); const p = fromHash(); if (p !== null) { setMode('read'); setPage(p) } }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
+  useEffect(() => {
+    const f = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setToc(false); if (!document.fullscreenElement) setFocus(false); return }
+      if (toc || mode !== 'read' || (e.target as Element).closest?.('input,dialog') || e.ctrlKey || e.metaKey || e.altKey) return
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); book.current?.step(1) }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); book.current?.step(-1) }
+      if (e.key === 'Home') book.current?.go(0)
+      if (e.key === 'End') book.current?.go(PAGES.length - 1)
+    }
+    addEventListener('keydown', f); return () => removeEventListener('keydown', f)
+  }, [toc, mode])
+  useEffect(() => { const f = () => setFocus(!!document.fullscreenElement); document.addEventListener('fullscreenchange', f); return () => document.removeEventListener('fullscreenchange', f) }, [])
+  const full = async () => {
+    if (focus) { setFocus(false); if (document.fullscreenElement) await document.exitFullscreen().catch(() => {}) }
+    else { setFocus(true); await document.documentElement.requestFullscreen?.().catch(() => {}) } // iPhone এ শুধু বার লুকায়
+  }
+
+  // মঞ্চের মাপ
+  const spread = w >= 900 && w / h > 1.05
+  const { pw, ph } = useMemo(() => {
+    const bars = focus ? 60 : w < 700 ? 104 : 124
+    if (!spread) return { pw: Math.min(w, 720), ph: h - bars + (w < 700 ? 0 : -16) }
+    const ph0 = Math.min(h - bars - 24, 1000)
+    const pw0 = Math.min((w - 70) / 2, ph0 * 0.87)
+    return { pw: Math.round(pw0), ph: Math.round(Math.min(ph0, pw0 / 0.8)) }
+  }, [w, h, spread, focus])
+
+  const jump = useCallback((p: number) => { setToc(false); setMode('read'); requestAnimationFrame(() => requestAnimationFrame(() => (book.current ? book.current.go(p) : setPage(p)))) }, [])
+  const last = PAGES.length - 1
+  const shown = spread && page > 0 && page < last ? [2 * Math.ceil(page / 2) - 1, 2 * Math.ceil(page / 2)] : [page]
+  const pct = Math.round((Math.max(...shown) / last) * 100)
+
+  return (
+    <LangCtx.Provider value={lang}>
+      <div className={`app${focus ? ' focus' : ''}`}>
+        <header className="top">
+          <button type="button" className="ib" onClick={() => setToc(true)} aria-label={t('সূচিপত্র', 'Contents')}><Icon d="M4 6h16M4 12h11M4 18h14" /><span>{t('সূচিপত্র', 'Contents')}</span></button>
+          <div className="seg" role="group" aria-label={t('মোড', 'Mode')}>
+            <button type="button" aria-pressed={mode === 'read'} onClick={() => setMode('read')}>{t('বই', 'Book')}</button>
+            <button type="button" aria-pressed={mode === 'lab'} onClick={() => setMode('lab')}>{t('পরীক্ষাগার', 'Laboratory')}</button>
+          </div>
+          <div className="right">
+            <div className="seg" role="group" aria-label="ভাষা / Language">
+              <button type="button" lang="bn" aria-pressed={lang === 'bn'} onClick={() => setLang('bn')}>বাংলা</button>
+              <button type="button" lang="en" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>{w < 420 ? 'EN' : 'English'}</button>
+            </div>
+          </div>
+        </header>
+
+        {mode === 'read' ? (
+          <main className="stage"><Book ref={book} page={page} onPage={setPage} spread={spread} pw={pw} ph={ph} /></main>
+        ) : <Lab t={t} />}
+
+        {mode === 'read' && (
+          <footer className="bot">
+            <button type="button" className="ib" disabled={page === 0} onClick={() => book.current?.step(-1)}><Icon d="M15 5l-7 7 7 7" /><span>{t('আগের পৃষ্ঠা', 'Previous')}</span></button>
+            <div className="prog">
+              <input type="range" min={0} max={last} value={page} onChange={(e) => setPage(+e.target.value)} aria-label={t('পড়ার অগ্রগতি', 'Reading progress')} style={{ '--p': `${(page / last) * 100}%` } as React.CSSProperties} />
+              <span>{page === 0 ? t('মলাট', 'Cover') : page === last ? t('শেষ মলাট', 'Back cover') : `${t('পৃষ্ঠা', 'Page')} ${shown.map((x) => num(x, lang)).join('–')} / ${num(last - 1, lang)}`} <b>{num(pct, lang)}%</b></span>
+            </div>
+            <button type="button" className="ib fs" onClick={full} aria-pressed={focus} aria-label={focus ? t('পূর্ণপর্দা বন্ধ করো', 'Exit full screen') : t('পূর্ণপর্দায় পড়ো', 'Read full screen')}><Icon d={focus ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'} /></button>
+            <button type="button" className="ib" disabled={shown.at(-1) === last} onClick={() => book.current?.step(1)}><span>{t('পরের পৃষ্ঠা', 'Next')}</span><Icon d="M9 5l7 7-7 7" /></button>
+          </footer>)}
+        {toc && <Drawer close={() => setToc(false)} title={t('সূচিপত্র', 'Contents')} closeLabel={t('বন্ধ করো', 'Close')}>
+          <ul className="quick">{PAGES.map((p, i) => (p.open && !p.topic && p.kind !== 'toc' && p.title ? <li key={p.id}><button type="button" onClick={() => jump(i)}><span className="x">{p.title[lang === 'bn' ? 0 : 1]}</span><span className="pg">{num(i, lang)}</span></button></li> : null))}</ul>
+          {PARTS.map((_, i) => <TocPart key={i} i={i} go={jump} label />)}
+        </Drawer>}
+      </div>
+    </LangCtx.Provider>
+  )
+}
+
+function Drawer({ children, close, title, closeLabel }: { children: ReactNode; close: () => void; title: string; closeLabel: string }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => { ref.current?.showModal() }, [])
+  return <dialog ref={ref} className="drawer" onClose={close} onClick={(e) => { if (e.target === ref.current) close() }}><div><h2>{title}<button type="button" className="ib" onClick={close} aria-label={closeLabel}><Icon d="M6 6l12 12M18 6L6 18" /></button></h2>{children}</div></dialog>
+}
+
+function Lab({ t }: { t: (bn: string, en: string) => string }) {
+  const topic = (n: number) => <a href={`#/p/${pageOfTopic(n)}`}>{t('এই বিষয়টি বইয়ে পড়ো', 'Read this topic in the book')}</a>
+  const items: [string, string, number, ReactNode][] = [
+    [t('লজিক অপারেশন', 'Logic operations'), t('ইনপুট বদলাও, সংকেতের পথ আর সারণির সারি মিলিয়ে দেখো।', 'Change the inputs and follow the signal and the table row.'), 4, <GatePicker key="g" ops={['AND', 'OR', 'NOT']} />],
+    [t('রাশির মান নির্ণয়', 'Expression evaluator'), t('যেকোনো বুলিয়ান রাশি লিখে ধাপে ধাপে মান বের করো।', 'Type any Boolean expression and work out its value step by step.'), 2, <Evaluator key="e" />],
+    [t('সুইচের বর্তনী', 'Switch circuits'), t('ছবির সুইচ বা নিচের টগল চাপো।', 'Press a switch in the drawing or a toggle below it.'), 4, <SwitchPicker key="s" />],
+    [t('চলকের বিন্যাস', 'Variable combinations'), t('চলক বাড়ালে অবস্থা কীভাবে দ্বিগুণ হয় দেখো।', 'See how each new variable doubles the states.'), 3, <Combos key="c" />],
+    [t('দুই বীজগণিতের তুলনা', 'Two algebras compared'), t('কোন মানে ফল আলাদা হয় খুঁজে বের করো।', 'Find where the results differ.'), 1, <Compare key="m" />],
+    [t('ভোল্টেজ থেকে বিট', 'From voltage to bit'), t('কোন ভোল্টেজ 0 আর কোনটি 1, স্লাইডারে দেখো।', 'Use the slider to see which voltages mean 0 and which mean 1.'), 1, <VoltageMeter key="v" />],
+  ]
+  return <main className="lab"><h1>{t('পরীক্ষাগার', 'Laboratory')}</h1><div className="lab-g">{items.map(([h, d, n, w]) => <section key={h}><h2>{h}</h2><p>{d} {topic(n)}</p>{w}</section>)}</div></main>
+}

@@ -1,0 +1,57 @@
+import { describe, expect, it } from 'vitest'
+import { combinations, equivalent, evalSteps, evaluate, gate, parse, substitute, toEnv, toText, variables, type Bit, type Op } from '../lib/logic'
+import { PAGES } from './book'
+import { TOPICS } from './toc'
+
+// ইঞ্জিন থেকে স্বাধীনভাবে হাতে লেখা সত্যক সারণি: ইনপুট ক্রম 00, 01, 10, 11
+const TABLE: Record<Op, string> = { AND: '0001', OR: '0111', NAND: '1110', NOR: '1000', XOR: '0110', XNOR: '1001', NOT: '1100' }
+
+describe('লজিক ইঞ্জিন', () => {
+  for (const [op, want] of Object.entries(TABLE)) it(`${op} gate`, () => expect(combinations(2).map(([a, b]) => gate(op as Op, a, b)).join('')).toBe(want))
+  it('precedence and syntax', () => {
+    const same = (a: string, b: string) => expect(equivalent(parse(a), parse(b)), `${a} ≡ ${b}`).toBe(true)
+    same('A+B.C', 'A+(B.C)'); same("AB'", "A.(B')"); same("~A.B", "(A').B"); same('A^B', "A.B'+A'.B")
+    same("(A.B)'", "A'+B'"); same("(A+B)'", "A'.B'"); same("A''", 'A')
+    expect(equivalent(parse('(A+B).C'), parse('A+B.C'))).toBe(false)
+  })
+  it('rejects bad input', () => { for (const x of ['', 'A+', '(A.B', '+A', 'A)', 'A#B', 'A..B', '2']) expect(() => parse(x), x).toThrow() })
+  it('toText round-trips, and every step keeps the value', () => {
+    for (const e of ["A.B+C'", "(A+B).C'", "((A+B)'.C)'", "A.(B.C)+(A⊕B)", "A'.B+A.B'", "(A+(B+C))'"]) {
+      const n = parse(e), vars = variables(n)
+      expect(equivalent(parse(toText(n)), n)).toBe(true)
+      for (const bits of combinations(vars.length)) {
+        const env = toEnv(vars, bits as Bit[]), steps = evalSteps(substitute(n, env))
+        for (const st of steps) expect(evaluate(st.after, {})).toBe(evaluate(n, env))
+        expect(steps.at(-1)!.after.k).toBe('const')
+      }
+    }
+  })
+})
+
+describe('বইয়ের বিষয়বস্তু', () => {
+  const strings: [string, string][] = []
+  const walk = (v: unknown, id: string) => {
+    if (typeof v === 'string') strings.push([id, v])
+    else if (Array.isArray(v)) v.forEach((x) => walk(x, id))
+    else if (v && typeof v === 'object') Object.values(v).forEach((x) => walk(x, id))
+  }
+  PAGES.forEach((p) => walk(p.blocks, p.id))
+
+  it('every formula marked as an identity is true, and so is every constant equation', () => {
+    let n = 0
+    for (const [id, str] of strings) for (const [m] of str.matchAll(/\$.+?\$|§.+?§/g)) {
+      const sides = m.slice(1, -1).split('=').map((x) => { try { return parse(x) } catch { return null } })
+      if (sides.some((x) => !x)) { expect(m[0], `${id}: ${m}`).toBe('$'); continue }
+      const constant = sides.every((x) => variables(x!).length === 0)
+      if (sides.length > 1 && (m[0] === '§' || constant)) for (let i = 1; i < sides.length; i++) { expect(equivalent(sides[0]!, sides[i]!), `${id}: ${m}`).toBe(true); n++ }
+    }
+    expect(n).toBeGreaterThan(60)
+  })
+  it('markers are balanced', () => { for (const [id, x] of strings) for (const c of ['$', '§']) expect(x.split(c).length % 2, `${id}: ${x}`).toBe(1) })
+  it('quizzes have four options and a valid answer; ids are unique; page count is even', () => {
+    for (const p of PAGES) for (const b of p.blocks ?? []) if (b.t === 'mcq') for (const q of b.x) { expect(q.o.length).toBe(4); expect(q.o[q.a]).toBeDefined() }
+    expect(new Set(PAGES.map((p) => p.id)).size).toBe(PAGES.length)
+    expect(PAGES.length % 2).toBe(0)
+    expect(TOPICS.length).toBe(47)
+  })
+})

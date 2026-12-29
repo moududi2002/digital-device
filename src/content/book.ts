@@ -1,0 +1,15 @@
+import type { Page } from './types'
+import { A1 } from './a1'
+import { A2 } from './a2'
+
+const body: Page[] = [
+  { id: 'cover', kind: 'cover' },
+  { id: 'inside', kind: 'inside' },
+  { id: 'toc-1', kind: 'toc', part: 0, title: ['সূচিপত্র', 'Contents'], open: true },
+  { id: 'toc-2', kind: 'toc', part: 1, title: ['সূচিপত্র', 'Contents'], open: true },
+  ...A1, ...A2,
+]
+// মলাট বন্ধ হতে পৃষ্ঠাসংখ্যা জোড় হতে হয়
+if (body.length % 2 === 0) body.push({ id: 'inside-back', kind: 'inside' })
+export const PAGES: Page[] = [...body, { id: 'back', kind: 'back' }]
+export const pageOfTopic = (n: number) => PAGES.findIndex((p) => p.topic === n)
