@@ -17,7 +17,7 @@ export function Derive({ id, check = false }: { id: CaseId; /** প্রতি�
   useEffect(() => { if (!auto) return; if (st >= last) { setAuto(false); return } const id = setTimeout(() => setSt(st + 1), st === 0 ? 1100 : 1500); return () => clearTimeout(id) }, [auto, st, last])
   const S = useMemo(() => [parse(d.sop), parse(d.pos)], [d])
   const cur = d.rows[sel], one = cur.y === 1
-  const btn = <button type="button" className="link" onClick={() => { if (auto) { setAuto(false); setSt(last); return } if (reduced()) { setSt(st >= last ? 0 : st + 1); return } setSt(0); setAuto(true) }}>{auto ? t('পুরোটা দেখাও', 'Show everything') : st < last ? t(`পরের ধাপ (${num(st, lang)}/${num(last, lang)})`, `Next step (${st}/${last})`) : t('ধাপে ধাপে দেখাও', 'Show step by step')}</button>, wide = c.inputs.length === 3
+  const btn = <button type="button" className="link" onClick={() => { if (auto) { setAuto(false); setSt(last); return } if (reduced()) { setSt(st >= last ? 0 : st + 1); return } setSt(0); setAuto(true) }}>{auto ? t('পুরোটা দেখাও', 'Show everything') : st < last ? t(`পরের ধাপ (${num(st, lang)}/${num(last, lang)})`, `Next step (${st}/${last})`) : t('ধাপে ধাপে দেখাও', 'Show step by step')}</button>, wide = c.inputs.length >= 3
   const col = (h: Tx, sub: Tx, first: string, steps: Case['sop'], cls: string) => (
     <div className={cls}><h5>{t(h)} <small>{t(sub)}</small>{wide && cls === 'sop' && btn}</h5>
       <div className="dl">{st >= 2 && [[first, null] as const, ...steps].map(([e, why], i) => st >= 2 + i && <div key={i} className={i === steps.length ? 'fin' : ''}><span>{i ? '=' : <Eq src={`${O} =`} />}</span><span><Eq src={e} />{why && <em><Fmt s={t(why)} /></em>}</span></div>)}</div></div>)

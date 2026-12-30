@@ -36,7 +36,7 @@ function Flower({ r = 1 }: { r?: number }) {
 export function Cover({ onOpen }: { onOpen: () => void }) {
   const t = useT()
   return (
-    <div className="cover">
+    <div className="cover"><div className="cover-in">
       <svg viewBox={`0 0 ${W} ${H}`} aria-hidden><Border /><g transform={`translate(${W / 2} 545)`}><Flower r={1.25} /></g></svg>
       <div className="cover-t">
         <p>{t('তথ্য ও যোগাযোগ প্রযুক্তি', 'Information and Communication Technology')}<br />{t('একাদশ-দ্বাদশ শ্রেণি', 'Classes XI–XII')}</p>
@@ -44,11 +44,11 @@ export function Cover({ onOpen }: { onOpen: () => void }) {
         <p>{t('তৃতীয় অধ্যায় (দ্বিতীয় অংশ)', 'Chapter 3 (Part 2)')}</p>
       </div>
       <button type="button" className="open" onClick={onOpen}>{t('বই খোলো', 'Open the book')}</button>
-    </div>
+    </div></div>
   )
 }
 export const Inside = () => <div className="inside"><svg viewBox={`0 0 ${W} ${H}`} aria-hidden preserveAspectRatio="xMidYMid slice"><defs><pattern id="ep" width="172" height="200" patternUnits="userSpaceOnUse"><g transform="translate(86 100)"><Flower r={0.9} /></g></pattern></defs><rect width={W} height={H} fill="url(#ep)" /></svg></div>
 export function Back() {
   const t = useT()
-  return <div className="cover back"><svg viewBox={`0 0 ${W} ${H}`} aria-hidden><Border /><g transform={`translate(${W / 2} 340)`}><Flower /></g></svg><p className="back-t">{t('HSC ICT, তৃতীয় অধ্যায় (দ্বিতীয় অংশ)', 'HSC ICT, Chapter 3 (Part 2)')}</p></div>
+  return <div className="cover back"><div className="cover-in"><svg viewBox={`0 0 ${W} ${H}`} aria-hidden><Border /><g transform={`translate(${W / 2} 340)`}><Flower /></g></svg><p className="back-t">{t('HSC ICT, তৃতীয় অধ্যায় (দ্বিতীয় অংশ)', 'HSC ICT, Chapter 3 (Part 2)')}</p></div></div>
 }

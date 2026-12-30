@@ -26,10 +26,28 @@ const fromHash = () => { const m = /^#\/p\/(\d+)$/.exec(location.hash); return m
 const Icon = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" aria-hidden><path d={d} /></svg>
 
 function useStage() {
-  const get = () => ({ w: innerWidth, h: innerHeight })
+  // .app এর মাপ নেওয়া হয়, কারণ দুই আঙুলে জুম করলে কিছু ব্রাউজারে innerWidth বদলে যায়
+  const get = () => { const a = document.querySelector('.app'); return a ? { w: a.clientWidth, h: a.clientHeight } : { w: innerWidth, h: innerHeight } }
   const [s, set] = useState(get)
-  useEffect(() => { const f = () => set(get()); addEventListener('resize', f); return () => removeEventListener('resize', f) }, [])
+  useEffect(() => {
+    const f = () => set((o) => { const n = get(); return n.w === o.w && n.h === o.h ? o : n })
+    const ro = new ResizeObserver(f); ro.observe(document.querySelector('.app')!)
+    return () => ro.disconnect()
+  }, [])
   return s
+}
+
+/**
+ * দুই পৃষ্ঠা না এক পৃষ্ঠা। ফোনে "ডেস্কটপ সাইট" চাইলে ব্রাউজার চওড়া ৯৮০ বা বেশি দেখায়, অথচ পর্দা লম্বাটে থাকে;
+ * তখনও দুই পৃষ্ঠা দেওয়া হয়। ট্যাবলেট খাড়া ধরলে (অনুপাত ০.৬৮ এর বেশি) এক পৃষ্ঠাই থাকে।
+ */
+function layout(w: number, h: number): { spread: boolean; view?: 'tall' | 'short' } {
+  if (w < 900) return { spread: false }
+  if (matchMedia('(any-pointer: coarse)').matches) {
+    if (w / h < 0.68) return { spread: true, view: 'tall' }
+    if (h < 560) return w > Math.max(screen.width, screen.height) + 20 ? { spread: true, view: 'short' } : { spread: false }
+  }
+  return { spread: w / h > 1.05 }
 }
 
 export function App() {
@@ -63,14 +81,18 @@ export function App() {
   }
 
   // মঞ্চের মাপ
-  const spread = w >= 900 && w / h > 1.05
-  const { pw, ph } = useMemo(() => {
+  const { spread, view } = layout(w, h)
+  const { pw, ph, fs } = useMemo(() => {
+    if (view) { // ফোনে "ডেস্কটপ সাইট": দুই পৃষ্ঠা, লম্বা পর্দায় পাতাও একটু লম্বা
+      const tall = view === 'tall', pw = Math.round((w - 44) / 2), room = h - (tall ? (focus ? 84 : 174) : focus ? 52 : 104) - 20
+      return { pw, ph: Math.round(tall ? Math.min(room, pw * 1.5) : room), fs: pw / (tall ? 35.8 : 38.7) }
+    }
     const bars = focus ? 60 : w < 700 ? 104 : 124
-    if (!spread) return { pw: Math.min(w, 720), ph: h - bars + (w < 700 ? 0 : -16) }
+    if (!spread) { const pw = Math.min(w, 720); return { pw, ph: h - bars + (w < 700 ? 0 : -16), fs: Math.min(18.5, Math.max(16, pw / 21.5)) } }
     const ph0 = Math.min(h - bars - 24, 1000)
     const pw0 = Math.min((w - 70) / 2, ph0 * 0.87)
-    return { pw: Math.round(pw0), ph: Math.round(Math.min(ph0, pw0 / 0.8)) }
-  }, [w, h, spread, focus])
+    const ph = Math.round(Math.min(ph0, pw0 / 0.8)); return { pw: Math.round(pw0), ph, fs: ph / 44.5 }
+  }, [w, h, spread, view, focus])
 
   const jump = useCallback((p: number) => { setToc(false); setMode('read'); requestAnimationFrame(() => requestAnimationFrame(() => (book.current ? book.current.go(p) : setPage(p)))) }, [])
   const last = PAGES.length - 1
@@ -79,7 +101,7 @@ export function App() {
 
   return (
     <LangCtx.Provider value={lang}>
-      <div className={`app${focus ? ' focus' : ''}`}>
+      <div className={`app${focus ? ' focus' : ''}${view ? ` dv-${view}` : ''}`}>
         <header className="top">
           <button type="button" className="ib" onClick={() => setToc(true)} aria-label={t('সূচিপত্র', 'Contents')}><Icon d="M4 6h16M4 12h11M4 18h14" /><span>{t('সূচিপত্র', 'Contents')}</span></button>
           <div className="seg" role="group" aria-label={t('মোড', 'Mode')}>
@@ -95,7 +117,7 @@ export function App() {
         </header>
 
         {mode === 'read' ? (
-          <main className="stage"><Book ref={book} page={page} onPage={setPage} spread={spread} pw={pw} ph={ph} /></main>
+          <main className="stage"><Book ref={book} page={page} onPage={setPage} spread={spread} pw={pw} ph={ph} fs={fs} /></main>
         ) : <Lab t={t} />}
 
         {mode === 'read' && (

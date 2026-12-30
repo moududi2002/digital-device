@@ -12,8 +12,8 @@ const ease = (x: number) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2)
  * পৃষ্ঠা উল্টানো।  pos = কতগুলো পাতা বামে গেছে (দুই পৃষ্ঠার বিন্যাসে), অথবা পৃষ্ঠা নম্বর (এক পৃষ্ঠায়)।
  * q = ঘুরন্ত পাতার অবস্থান: 0 ডানে শোয়ানো, 1 বামে শোয়ানো।
  */
-export const Book = forwardRef<BookApi, { page: number; onPage: (p: number) => void; spread: boolean; pw: number; ph: number }>(
-  function Book({ page, onPage, spread, pw, ph }, ref) {
+export const Book = forwardRef<BookApi, { page: number; onPage: (p: number) => void; spread: boolean; pw: number; ph: number; fs: number }>(
+  function Book({ page, onPage, spread, pw, ph, fs }, ref) {
     const N = PAGES.length
     const max = spread ? N / 2 : N - 1
     const pos = spread ? Math.ceil(page / 2) : page
@@ -62,6 +62,13 @@ export const Book = forwardRef<BookApi, { page: number; onPage: (p: number) => v
 
     useEffect(() => { cancelAnimationFrame(raf.current); live.current.busy = false; drag.current = null; setTurn(null) }, [spread])
     useEffect(() => () => cancelAnimationFrame(raf.current), [])
+    // দুই আঙুলে জুম করা থাকলে আঙুল টানা মানে পাতা সরিয়ে দেখা, উল্টানো নয়
+    const [zoomed, setZoomed] = useState(false)
+    useEffect(() => {
+      const v = window.visualViewport; if (!v) return
+      const f = () => setZoomed(v.width < document.documentElement.clientWidth * 0.96)
+      f(); v.addEventListener('resize', f); return () => v.removeEventListener('resize', f)
+    }, [])
 
     // ── টেনে উল্টানো
     const qOf = (dx: number, dir: 1 | -1) => {
@@ -70,6 +77,9 @@ export const Book = forwardRef<BookApi, { page: number; onPage: (p: number) => v
       return dir === 1 ? a : 1 - a
     }
     const down = (e: PE) => {
+      const was = drag.current // দ্বিতীয় আঙুল: জুম শুরু, উল্টানো বাতিল
+      if (was) { drag.current = null; if (was.on) settle(pos + was.dir, qOf(was.dx, was.dir as 1 | -1), false); return }
+      if (zoomed && e.pointerType !== 'mouse') return
       if (live.current.busy || (e.pointerType === 'mouse' && e.button !== 0)) return
       if ((e.target as Element).closest('button,input,a,summary,[data-nodrag]')) return
       const r = box.current!.getBoundingClientRect()
@@ -125,9 +135,9 @@ export const Book = forwardRef<BookApi, { page: number; onPage: (p: number) => v
     const open = spread && lean > 0 && lean < max
 
     return (
-      <div className={spread ? 'book spread' : 'book single'} style={{ width: spread ? 2 * pw : pw, height: ph, transform: `translateX(${closed * pw}px)`, '--fs': `${spread ? ph / 44.5 : Math.min(18.5, Math.max(16, pw / 21.5))}px` } as CSSProperties}>
+      <div className={spread ? 'book spread' : 'book single'} style={{ width: spread ? 2 * pw : pw, height: ph, transform: `translateX(${closed * pw}px)`, '--fs': `${fs}px` } as CSSProperties}>
         {spread && <><i className="edges l" style={{ width: open || lean >= 1 ? 3 + left * 9 : 0, right: '50%', marginRight: pw - 1 }} /><i className="edges r" style={{ width: lean <= max - 1 ? 3 + (1 - left) * 9 : 0, left: '50%', marginLeft: pw - 1 }} /></>}
-        <div ref={box} className="leaves" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+        <div ref={box} className={zoomed ? 'leaves zoomed' : 'leaves'} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
           {slots.map((s) => (
             <article key={s.p} className={`leaf ${s.side}`} aria-hidden={s.z === 5 || undefined} style={{ width: pw, height: ph, left: s.side === 'r' && spread ? pw : 0, zIndex: s.z, transform: s.angle ? `perspective(${pw * 4}px) rotateY(${s.angle}deg)` : undefined }}>
               <PageView i={s.p} go={go} />
